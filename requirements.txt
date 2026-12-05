@@ -1,0 +1,28 @@
+# ==============================================================================
+# VRXFILE Sun Sensor Simulator — Python Dependencies (requirements.txt)
+# ==============================================================================
+# Runtime: Python 3.12+ (tested on Python 3.12 / 3.13, Windows & Linux)
+# Supports: 7 spacecraft sun sensor architectures (4x OPR2101 4-Slit & Centroid,
+#           4x VEML4031 Pyramid, Hamamatsu S5980, FD-19KK, TCD1254GFG N-Slit CCD,
+#           4x AS7331-AQF Anti-Albedo UV Pyramid), E3 Circuit Schematic Generator,
+#           Technical Specifications Table, and Pure-Black Vector PDF Export.
+#
+# All libraries used by VRXFILE-SunSensor-Sim.py are part of the Python
+# standard library (zero external PyPI packages or native .dll dependencies):
+#
+#   - os                 : Filesystem path checks for system TrueType fonts
+#   - sys                : Python runtime environment interface
+#   - math               : Solar vector trigonometry, optics, 3D rotation/projection
+#   - zlib               : FlateDecode stream compression for embedded PDF export
+#   - struct             : Big-endian binary parsing of TrueType (.ttf) tables
+#   - datetime           : Report timestamps and default PDF filename generation
+#   - tkinter            : Core desktop GUI, 3D/E3 Canvas, Specs Table Toplevel, Scrollbar
+#   - tkinter.ttk        : Themed Combobox (clam theme) and Notebook tab widget
+#   - tkinter.filedialog : Native OS Save-As dialog for PDF report export
+#   - tkinter.messagebox : Native OS status and error notification dialogs
+#
+# Note: On Debian/Ubuntu Linux, install the system Tk package if not bundled:
+#   sudo apt-get install python3-tk
+#
+# Because every dependency is built into Python, `pip install -r requirements.txt`
+# completes cleanly with no third-party downloads required.
