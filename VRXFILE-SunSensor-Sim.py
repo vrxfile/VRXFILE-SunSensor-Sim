@@ -58,6 +58,132 @@ BORDER_YELLOW = "#FFD700"
 BORDER_RED = "#CC1111"
 BORDER_WHITE = "#4A4A4A"
 
+THEMES = {
+    "dark": {
+        "bg_main": "#000000",
+        "bg_panel": "#0B0B0B",
+        "bg_card": "#141414",
+        "bg_input": "#1A1A1A",
+        "bg_canvas": "#000000",
+        "bg_accent": "#261D00",
+        "bg_red_btn": "#8B0000",
+        "fg_primary": "#FFFFFF",
+        "fg_dim": "#B8B8B8",
+        "fg_yellow": "#FFD700",
+        "fg_red": "#FF2E2E",
+        "fg_red_btn": "#FFD700",
+        "fg_red_close": "#FFFFFF",
+        "fg_cyan": "#66D9EF",
+        "fg_violet": "#D699FF",
+        "border_yellow": "#FFD700",
+        "border_red": "#CC1111",
+        "border_white": "#4A4A4A",
+        "tab_hover": "#222222",
+        "fov_ok_bg": "#241D00",
+        "fov_ok_fg": "#FFD700",
+        "fov_edge_bg": "#8B0000",
+        "fov_edge_fg": "#FFFFFF",
+        "fov_out_bg": "#2B0000",
+        "fov_out_fg": "#FF2E2E",
+        "telem_card": "#0F0F0F",
+        "telem_border": "#333333",
+        "telem_track": "#1E1E1E",
+        "telem_track_bdr": "#555555",
+        "crosshair": "#1F1F1F",
+        "sun_fill": "#FFD700",
+        "sun_outline": "#FFFFFF",
+        "adc_spi_bg": "#FFD700",
+        "adc_spi_fg": "#000000",
+        "adc_i2c_bg": "#66D9EF",
+        "adc_i2c_fg": "#000000",
+        "adc_dig_bg": "#1E1800",
+        "adc_dig_fg": "#FFD700",
+        "btn_active_bg": "#FFD700",
+        "btn_active_fg": "#000000",
+        "tbl_bg": "#050505",
+        "tbl_hdr": "#141414",
+        "tbl_row0": "#090909",
+        "tbl_row1": "#101010",
+        "tbl_cur_hdr": "#261C00",
+        "tbl_cur_row0": "#171200",
+        "tbl_cur_row1": "#1D1700",
+        "tbl_key_bg": "#111111",
+        "tbl_cell_fg": "#E5E5E5",
+    },
+    "light": {
+        "bg_main": "#F1F5F9",
+        "bg_panel": "#FFFFFF",
+        "bg_card": "#F8FAFC",
+        "bg_input": "#FFFFFF",
+        "bg_canvas": "#F1F5F9",
+        "bg_accent": "#FEF3C7",
+        "bg_red_btn": "#B91C1C",
+        "fg_primary": "#0F172A",
+        "fg_dim": "#475569",
+        "fg_yellow": "#9A5B00",
+        "fg_red": "#B91C1C",
+        "fg_red_btn": "#FFFFFF",
+        "fg_red_close": "#FFFFFF",
+        "fg_cyan": "#0369A1",
+        "fg_violet": "#7E22CE",
+        "border_yellow": "#B45309",
+        "border_red": "#DC2626",
+        "border_white": "#CBD5E1",
+        "tab_hover": "#E2E8F0",
+        "fov_ok_bg": "#FEF3C7",
+        "fov_ok_fg": "#9A5B00",
+        "fov_edge_bg": "#B91C1C",
+        "fov_edge_fg": "#FFFFFF",
+        "fov_out_bg": "#FEE2E2",
+        "fov_out_fg": "#991B1B",
+        "telem_card": "#F8FAFC",
+        "telem_border": "#CBD5E1",
+        "telem_track": "#E2E8F0",
+        "telem_track_bdr": "#94A3B8",
+        "crosshair": "#CBD5E1",
+        "sun_fill": "#F59E0B",
+        "sun_outline": "#78350F",
+        "adc_spi_bg": "#B45309",
+        "adc_spi_fg": "#FFFFFF",
+        "adc_i2c_bg": "#0369A1",
+        "adc_i2c_fg": "#FFFFFF",
+        "adc_dig_bg": "#FEF3C7",
+        "adc_dig_fg": "#9A5B00",
+        "btn_active_bg": "#B45309",
+        "btn_active_fg": "#FFFFFF",
+        "tbl_bg": "#F8FAFC",
+        "tbl_hdr": "#E2E8F0",
+        "tbl_row0": "#FFFFFF",
+        "tbl_row1": "#F8FAFC",
+        "tbl_cur_hdr": "#FEF3C7",
+        "tbl_cur_row0": "#FFFBEB",
+        "tbl_cur_row1": "#FEF9C3",
+        "tbl_key_bg": "#F1F5F9",
+        "tbl_cell_fg": "#1E293B",
+    },
+}
+
+
+def _adapt_light_stroke(color):
+    """Map bright dark-theme stroke/line colors to high-contrast equivalents for light canvas."""
+    if not color:
+        return color
+    up = color.upper()
+    if up in ("#FFFFFF", "#FFF"):
+        return "#1E293B"
+    if up == "#FFD700":
+        return "#B45309"
+    if up in ("#FFF2A6", "#FFEE88"):
+        return "#D97706"
+    if up == "#FF2E2E":
+        return "#DC2626"
+    if up == "#66D9EF":
+        return "#0369A1"
+    if up in ("#D699FF", "#C880FF"):
+        return "#7E22CE"
+    return color
+
+
 # =============================================================================
 # BILINGUAL DICTIONARY (RU / EN)
 # =============================================================================
@@ -68,6 +194,8 @@ TEXTS = {
         "sensor_lbl": "Модель датчика:",
         "btn_about": "Об авторе",
         "btn_lang": "Язык: RU",
+        "btn_theme_dark": "Тема: Тёмная",
+        "btn_theme_light": "Тема: Светлая",
         "btn_pdf": "Экспорт в PDF",
         "btn_schematic": "Принципиальная схема (Э3)",
         "btn_specs": "ТТХ датчика",
@@ -144,6 +272,8 @@ TEXTS = {
         "sensor_lbl": "Sensor Architecture:",
         "btn_about": "About",
         "btn_lang": "Language: EN",
+        "btn_theme_dark": "Theme: Dark",
+        "btn_theme_light": "Theme: Light",
         "btn_pdf": "Export to PDF",
         "btn_schematic": "Circuit Schematic (E3)",
         "btn_specs": "Sensor Specs",
@@ -2237,14 +2367,51 @@ def prepare_3d_render_list(prims, yaw_deg, pitch_deg, zoom, cx2, cy2, min_sun_r=
 # =============================================================================
 # ELECTRICAL WIRING SCHEMATIC RENDERER (CANVAS & PDF VECTOR COMPATIBLE)
 # =============================================================================
-def draw_wiring_schematic(draw_api, sensor_idx, lang, w, h):
+def draw_wiring_schematic(draw_api, sensor_idx, lang, w, h, theme="dark"):
     """
-    Draw crisp Black / Yellow / Red / White electrical wiring & conditioning schematic
-    using an abstract drawing adapter `draw_api` (supports both tk.Canvas and VectorUnicodePDF).
+    Draw crisp Dark or Light electrical wiring & conditioning schematic using an
+    abstract drawing adapter `draw_api` (supports both tk.Canvas and VectorUnicodePDF).
+    PDF export calls with default theme='dark' to keep pure-black pages.
     """
     is_ru = (lang == "RU")
+    is_light = (theme == "light")
+    if is_light:
+        c_outer = "#F8FAFC"
+        c_block = "#FFFFFF"
+        c_box = "#F8FAFC"
+        c_box_red = "#FEF2F2"
+        c_box_neu = "#F1F5F9"
+        c_box_amb = "#FFFBEB"
+        c_pin_bg = "#FFFBEB"
+        c_av_bg = "#F8FAFC"
+        c_av_red = "#FEF2F2"
+        c_txt = "#0F172A"
+        c_dim = "#475569"
+        c_gold = "#9A5B00"
+        c_red = "#B91C1C"
+        c_red_ln = "#DC2626"
+        c_wire_w = "#334155"
+        c_violet = "#7E22CE"
+    else:
+        c_outer = "#080808"
+        c_block = "#111111"
+        c_box = "#161616"
+        c_box_red = "#2B0000"
+        c_box_neu = "#1A1A1A"
+        c_box_amb = "#2A2200"
+        c_pin_bg = "#000000"
+        c_av_bg = "#181818"
+        c_av_red = "#2A0000"
+        c_txt = "#FFFFFF"
+        c_dim = "#B8B8B8"
+        c_gold = "#FFD700"
+        c_red = "#FF2E2E"
+        c_red_ln = "#CC1111"
+        c_wire_w = "#FFFFFF"
+        c_violet = "#D699FF"
+
     draw_api.clear()
-    draw_api.rect(4, 4, w - 8, h - 8, fill="#080808", stroke="#FFD700", lw=1.5)
+    draw_api.rect(4, 4, w - 8, h - 8, fill=c_outer, stroke=c_gold, lw=1.5)
 
     titles = {
         0: ("СХЕМА ПОДКЛЮЧЕНИЯ: 4× OPR2101 (4-ЩЕЛЕВАЯ, ЖГУТ 2×3)" if is_ru else "WIRING SCHEMATIC: 4× OPR2101 (4-SLIT DIFF, 2×3 HARNESS)"),
@@ -2255,20 +2422,20 @@ def draw_wiring_schematic(draw_api, sensor_idx, lang, w, h):
         5: ("СХЕМА ПОДКЛЮЧЕНИЯ: TCD1254GFG (N-ЩЕЛЕВОЙ ПЗС, ЖГУТ 2×6)" if is_ru else "WIRING SCHEMATIC: TCD1254GFG (N-SLIT LINEAR CCD, 2×6 HARNESS)"),
         6: ("СХЕМА ПОДКЛЮЧЕНИЯ: 4× AS7331-AQF (УФ-ПИРАМИДА, 1× I²C + LCL)" if is_ru else "WIRING SCHEMATIC: 4× AS7331-AQF (UV PYRAMID, SINGLE I²C + LCL)"),
     }
-    draw_api.text(14, 18, titles[sensor_idx], color="#FFD700", size=10, bold=True)
-    draw_api.line(12, 34, w - 12, 34, color="#CC1111", lw=1.2)
+    draw_api.text(14, 18, titles[sensor_idx], color=c_gold, size=10, bold=True)
+    draw_api.line(12, 34, w - 12, 34, color=c_red_ln, lw=1.2)
 
     lx0, ly0, lw, lh = 16, 48, int(w * 0.43), h - 92
-    draw_api.rect(lx0, ly0, lw, lh, fill="#111111", stroke="#FFFFFF", lw=1.3)
-    draw_api.text(lx0 + 8, ly0 + 14, "ГОЛОВКА СД (ВНЕШНЯЯ)" if is_ru else "EXTERNAL SENSOR HEAD", color="#FFD700", size=9, bold=True)
+    draw_api.rect(lx0, ly0, lw, lh, fill=c_block, stroke=c_wire_w, lw=1.3)
+    draw_api.text(lx0 + 8, ly0 + 14, "ГОЛОВКА СД (ВНЕШНЯЯ)" if is_ru else "EXTERNAL SENSOR HEAD", color=c_gold, size=9, bold=True)
 
     rx0, ry0, rw, rh = int(w * 0.56), 48, int(w * 0.41), h - 92
-    draw_api.rect(rx0, ry0, rw, rh, fill="#111111", stroke="#FFD700", lw=1.3)
-    draw_api.text(rx0 + 8, ry0 + 14, "ПРИБОРНЫЙ ОТСЕК КА (ТИУ/АЦП)" if is_ru else "SPACECRAFT AVIONICS (TIA/ADC)", color="#FFD700", size=9, bold=True)
+    draw_api.rect(rx0, ry0, rw, rh, fill=c_block, stroke=c_gold, lw=1.3)
+    draw_api.text(rx0 + 8, ry0 + 14, "ПРИБОРНЫЙ ОТСЕК КА (ТИУ/АЦП)" if is_ru else "SPACECRAFT AVIONICS (TIA/ADC)", color=c_gold, size=9, bold=True)
 
     mx = int(w * 0.495)
-    draw_api.line(mx, ly0 + 20, mx, ly0 + lh - 10, color="#FF2E2E", lw=1.0, dashed=True)
-    draw_api.text(mx - 22, ly0 + lh + 12, "ЭКРАН / SHIELD" if is_ru else "SHIELDED CABLE", color="#FF2E2E", size=8, bold=False)
+    draw_api.line(mx, ly0 + 20, mx, ly0 + lh - 10, color=c_red, lw=1.0, dashed=True)
+    draw_api.text(mx - 22, ly0 + lh + 12, "ЭКРАН / SHIELD" if is_ru else "SHIELDED CABLE", color=c_red, size=8, bold=False)
 
     if sensor_idx in (0, 3, 4):
         if sensor_idx == 0:
@@ -2290,139 +2457,139 @@ def draw_wiring_schematic(draw_api, sensor_idx, lang, w, h):
         step_y = (lh - 55) // 6
         for i in range(6):
             yy = ly0 + 44 + i * step_y
-            box_c = "#2B0000" if i < 4 else ("#1A1A1A" if i == 4 else "#2A2200")
-            bdr_c = "#FF2E2E" if i < 4 else ("#FFFFFF" if i == 4 else "#FFD700")
+            box_c = c_box_red if i < 4 else (c_box_neu if i == 4 else c_box_amb)
+            bdr_c = c_red if i < 4 else (c_wire_w if i == 4 else c_gold)
             draw_api.rect(lx0 + 10, yy - 13, lw - 62, 26, fill=box_c, stroke=bdr_c, lw=1.1)
-            draw_api.text(lx0 + 15, yy, ch_names[i], color="#FFFFFF", size=8, bold=False)
+            draw_api.text(lx0 + 15, yy, ch_names[i], color=c_txt, size=8, bold=False)
 
             px_pin = lx0 + lw - 46
-            draw_api.rect(px_pin, yy - 9, 44, 18, fill="#000000", stroke="#FFD700", lw=1.0)
-            draw_api.text(px_pin + 4, yy, pin_labels[i], color="#FFD700", size=7.5, bold=True)
+            draw_api.rect(px_pin, yy - 9, 44, 18, fill=c_pin_bg, stroke=c_gold, lw=1.0)
+            draw_api.text(px_pin + 4, yy, pin_labels[i], color=c_gold, size=7.5, bold=True)
 
-            wire_c = "#FFD700" if i < 4 else ("#FFFFFF" if i == 4 else "#FF2E2E")
+            wire_c = c_gold if i < 4 else (c_wire_w if i == 4 else c_red)
             draw_api.line(px_pin + 44, yy, rx0 + 10, yy, color=wire_c, lw=1.4)
 
             if i < 4:
-                draw_api.rect(rx0 + 10, yy - 13, rw - 20, 26, fill="#181818", stroke="#FFD700", lw=1.1)
+                draw_api.rect(rx0 + 10, yy - 13, rw - 20, 26, fill=c_av_bg, stroke=c_gold, lw=1.1)
                 lbl_rx = f"ТИУ Rf={rf_ru} + АЦП16[{i}]" if is_ru else f"TIA Rf={rf_en} + ADC16[{i}]"
-                draw_api.text(rx0 + 16, yy, lbl_rx, color="#FFFFFF", size=8, bold=False)
+                draw_api.text(rx0 + 16, yy, lbl_rx, color=c_txt, size=8, bold=False)
             elif i == 4:
-                draw_api.rect(rx0 + 10, yy - 13, rw - 20, 26, fill="#181818", stroke="#FFFFFF", lw=1.1)
+                draw_api.rect(rx0 + 10, yy - 13, rw - 20, 26, fill=c_av_bg, stroke=c_wire_w, lw=1.1)
                 lbl_rx = "Виртуальный 0 В (AGND)" if is_ru else "Virtual 0V Ref (AGND)"
-                draw_api.text(rx0 + 16, yy, lbl_rx, color="#FFFFFF", size=8, bold=False)
+                draw_api.text(rx0 + 16, yy, lbl_rx, color=c_txt, size=8, bold=False)
             else:
-                draw_api.rect(rx0 + 10, yy - 13, rw - 20, 26, fill="#2A0000", stroke="#FF2E2E", lw=1.1)
+                draw_api.rect(rx0 + 10, yy - 13, rw - 20, 26, fill=c_av_red, stroke=c_red, lw=1.1)
                 lbl_rx = "Ист. тока 0.5мА + АЦП16" if is_ru else "0.5mA I-Src + ADC16[4]"
-                draw_api.text(rx0 + 16, yy, lbl_rx, color="#FFD700", size=8, bold=False)
+                draw_api.text(rx0 + 16, yy, lbl_rx, color=c_gold, size=8, bold=False)
 
     elif sensor_idx == 1:
         groups = [
-            ("X_PRI (1-2-2-1, 1.00мм)", "R1[1..4]+R2[1..2]", "MUX8_A -> ТИУ_A -> АЦП16", "#FFD700"),
-            ("Y_PRI (1-2-2-1, 1.00мм)", "R1[5..8]+R2[3..4]", "MUX8_A -> ТИУ_A -> АЦП16", "#FFD700"),
-            ("X_RED (Резерв 6 эл.)", "R1[9..12]+R2[5..6]", "MUX8_B -> ТИУ_B -> АЦП16", "#FF2E2E"),
-            ("Y_RED (Резерв 6 эл.)", "R1[13..16]+R2[7..8]", "MUX8_B -> ТИУ_B -> АЦП16", "#FF2E2E"),
-            ("COM_PRI / COM_RED", "R3[+45°] / R3[-135°]", "Раздельные шины AGND_A/B", "#FFFFFF"),
-            ("Pt1000_1 / Pt1000_2", "R3[-45°] / R3[+135°]", "2× канала термоконтроля", "#FFD700"),
+            ("X_PRI (1-2-2-1, 1.00мм)", "R1[1..4]+R2[1..2]", "MUX8_A -> ТИУ_A -> АЦП16", c_gold),
+            ("Y_PRI (1-2-2-1, 1.00мм)", "R1[5..8]+R2[3..4]", "MUX8_A -> ТИУ_A -> АЦП16", c_gold),
+            ("X_RED (Резерв 6 эл.)", "R1[9..12]+R2[5..6]", "MUX8_B -> ТИУ_B -> АЦП16", c_red),
+            ("Y_RED (Резерв 6 эл.)", "R1[13..16]+R2[7..8]", "MUX8_B -> ТИУ_B -> АЦП16", c_red),
+            ("COM_PRI / COM_RED", "R3[+45°] / R3[-135°]", "Раздельные шины AGND_A/B", c_wire_w),
+            ("Pt1000_1 / Pt1000_2", "R3[-45°] / R3[+135°]", "2× канала термоконтроля", c_gold),
         ]
         step_y = (lh - 55) // 6
         for i, (g_src, g_pin, g_dst, col) in enumerate(groups):
             yy = ly0 + 44 + i * step_y
-            draw_api.rect(lx0 + 10, yy - 14, lw - 20, 28, fill="#161616", stroke=col, lw=1.1)
-            draw_api.text(lx0 + 14, yy - 4, g_src, color="#FFFFFF", size=8, bold=True)
+            draw_api.rect(lx0 + 10, yy - 14, lw - 20, 28, fill=c_box, stroke=col, lw=1.1)
+            draw_api.text(lx0 + 14, yy - 4, g_src, color=c_txt, size=8, bold=True)
             draw_api.text(lx0 + 14, yy + 7, f"Жгут Ø6.4: {g_pin}", color=col, size=7.2, bold=False)
 
             draw_api.line(lx0 + lw - 10, yy, rx0 + 10, yy, color=col, lw=1.5)
 
-            draw_api.rect(rx0 + 10, yy - 14, rw - 20, 28, fill="#161616", stroke=col, lw=1.1)
-            draw_api.text(rx0 + 14, yy, g_dst, color="#FFFFFF", size=8, bold=False)
+            draw_api.rect(rx0 + 10, yy - 14, rw - 20, 28, fill=c_box, stroke=col, lw=1.1)
+            draw_api.text(rx0 + 14, yy, g_dst, color=c_txt, size=8, bold=False)
 
     elif sensor_idx == 2:
         rows = [
-            ("VEML4031X00 (+X, 0x29)", "VDD_X1 + C1(100нФ)", "LCL Ключ #1 (10мА, 200мс)", "#FFD700"),
-            ("VEML40311X00 (-X, 0x10)", "VDD_X2 + C2(100нФ)", "LCL Ключ #2 (10мА, 200мс)", "#FFD700"),
-            ("Шина I²C_X (SDA/SCL)", "2× 220 Ом (0603)", "Изолятор I²C_X -> МК КА", "#FFFFFF"),
-            ("VEML4031X00 (+Y, 0x29)", "VDD_Y1 + C3(100нФ)", "LCL Ключ #3 (10мА, 200мс)", "#FF2E2E"),
-            ("VEML40311X00 (-Y, 0x10)", "VDD_Y2 + C4(100нФ)", "LCL Ключ #4 (10мА, 200мс)", "#FF2E2E"),
-            ("Шина I²C_Y + Pt1000", "2× 220 Ом + RTD", "Изолятор I²C_Y + АЦП Pt1000", "#FFFFFF"),
+            ("VEML4031X00 (+X, 0x29)", "VDD_X1 + C1(100нФ)", "LCL Ключ #1 (10мА, 200мс)", c_gold),
+            ("VEML40311X00 (-X, 0x10)", "VDD_X2 + C2(100нФ)", "LCL Ключ #2 (10мА, 200мс)", c_gold),
+            ("Шина I²C_X (SDA/SCL)", "2× 220 Ом (0603)", "Изолятор I²C_X -> МК КА", c_wire_w),
+            ("VEML4031X00 (+Y, 0x29)", "VDD_Y1 + C3(100нФ)", "LCL Ключ #3 (10мА, 200мс)", c_red),
+            ("VEML40311X00 (-Y, 0x10)", "VDD_Y2 + C4(100нФ)", "LCL Ключ #4 (10мА, 200мс)", c_red),
+            ("Шина I²C_Y + Pt1000", "2× 220 Ом + RTD", "Изолятор I²C_Y + АЦП Pt1000", c_wire_w),
         ]
         step_y = (lh - 55) // 6
         for i, (s_lbl, p_lbl, d_lbl, col) in enumerate(rows):
             yy = ly0 + 44 + i * step_y
-            draw_api.rect(lx0 + 10, yy - 14, lw - 20, 28, fill="#161616", stroke=col, lw=1.1)
-            draw_api.text(lx0 + 14, yy - 4, s_lbl, color="#FFFFFF", size=8, bold=True)
+            draw_api.rect(lx0 + 10, yy - 14, lw - 20, 28, fill=c_box, stroke=col, lw=1.1)
+            draw_api.text(lx0 + 14, yy - 4, s_lbl, color=c_txt, size=8, bold=True)
             draw_api.text(lx0 + 14, yy + 7, p_lbl, color=col, size=7.2, bold=False)
 
             draw_api.line(lx0 + lw - 10, yy, rx0 + 10, yy, color=col, lw=1.5)
 
-            draw_api.rect(rx0 + 10, yy - 14, rw - 20, 28, fill="#161616", stroke=col, lw=1.1)
-            draw_api.text(rx0 + 14, yy, d_lbl, color="#FFFFFF", size=8, bold=False)
+            draw_api.rect(rx0 + 10, yy - 14, rw - 20, 28, fill=c_box, stroke=col, lw=1.1)
+            draw_api.text(rx0 + 14, yy, d_lbl, color=c_txt, size=8, bold=False)
 
     elif sensor_idx == 5:
         rows = (
             [
-                ("TCD1254GFG OS (Видео)", "Буфер OPA350 (50 Ом)", "OPA388 ФНЧ + АЦП (SPI/I²C)", "#FFD700"),
-                ("Тактовые SH / ICG", "Пин 3, 4 (3.3 В КМОП)", "Таймер МК КА (74HC04 буфер)", "#FFFFFF"),
-                ("Мастер-такт fM (2 МГц)", "Пин 2 (50% скваж.)", "ШИМ МК КА -> 33 Ом демпфер", "#FFFFFF"),
-                ("Питание +3.3 В (AD/OD)", "Пин 11,12 + 2×100нФ", "LCL Ключ (30мА, 200мс) + FB1", "#FF2E2E"),
-                ("Подогреватель 1206 (22 Ом)", "Теневая фаза (-35°C)", "ШИМ-ключ ТЕРМ (≤ +60°C)", "#FF2E2E"),
-                ("Pt1000 (0805) + AGND", "Защита ≤ +60°C (CCD)", "IDAC 250мкА -> АЦП Pt1000", "#FFD700"),
+                ("TCD1254GFG OS (Видео)", "Буфер OPA350 (50 Ом)", "OPA388 ФНЧ + АЦП (SPI/I²C)", c_gold),
+                ("Тактовые SH / ICG", "Пин 3, 4 (3.3 В КМОП)", "Таймер МК КА (74HC04 буфер)", c_wire_w),
+                ("Мастер-такт fM (2 МГц)", "Пин 2 (50% скваж.)", "ШИМ МК КА -> 33 Ом демпфер", c_wire_w),
+                ("Питание +3.3 В (AD/OD)", "Пин 11,12 + 2×100нФ", "LCL Ключ (30мА, 200мс) + FB1", c_red),
+                ("Подогреватель 1206 (22 Ом)", "Теневая фаза (-35°C)", "ШИМ-ключ ТЕРМ (≤ +60°C)", c_red),
+                ("Pt1000 (0805) + AGND", "Защита ≤ +60°C (CCD)", "IDAC 250мкА -> АЦП Pt1000", c_gold),
             ]
             if is_ru
             else [
-                ("TCD1254GFG OS (Video)", "OPA350 Buffer (50 Ω)", "OPA388 LPF + ADC (SPI/I²C)", "#FFD700"),
-                ("SH / ICG Clocks", "Pin 3, 4 (3.3V CMOS)", "S/C MCU Timer (74HC04 Drv)", "#FFFFFF"),
-                ("Master Clock fM (2 MHz)", "Pin 2 (50% duty)", "MCU PWM -> 33 Ω Series Damp", "#FFFFFF"),
-                ("Supply +3.3V (AD/OD)", "Pin 11,12 + 2×100nF", "LCL Switch (30mA/200ms)+FB1", "#FF2E2E"),
-                ("1206 Shadow Heater (22 Ω)", "Eclipse Warm-up (-35°C)", "Thermal PWM Switch (≤+60°C)", "#FF2E2E"),
-                ("Pt1000 (0805) + AGND", "Guard ≤ +60°C (CCD)", "IDAC 250µA -> Pt1000 ADC", "#FFD700"),
+                ("TCD1254GFG OS (Video)", "OPA350 Buffer (50 Ω)", "OPA388 LPF + ADC (SPI/I²C)", c_gold),
+                ("SH / ICG Clocks", "Pin 3, 4 (3.3V CMOS)", "S/C MCU Timer (74HC04 Drv)", c_wire_w),
+                ("Master Clock fM (2 MHz)", "Pin 2 (50% duty)", "MCU PWM -> 33 Ω Series Damp", c_wire_w),
+                ("Supply +3.3V (AD/OD)", "Pin 11,12 + 2×100nF", "LCL Switch (30mA/200ms)+FB1", c_red),
+                ("1206 Shadow Heater (22 Ω)", "Eclipse Warm-up (-35°C)", "Thermal PWM Switch (≤+60°C)", c_red),
+                ("Pt1000 (0805) + AGND", "Guard ≤ +60°C (CCD)", "IDAC 250µA -> Pt1000 ADC", c_gold),
             ]
         )
         step_y = (lh - 55) // 6
         for i, (s_lbl, p_lbl, d_lbl, col) in enumerate(rows):
             yy = ly0 + 44 + i * step_y
-            draw_api.rect(lx0 + 10, yy - 14, lw - 20, 28, fill="#161616", stroke=col, lw=1.1)
-            draw_api.text(lx0 + 14, yy - 4, s_lbl, color="#FFFFFF", size=8, bold=True)
+            draw_api.rect(lx0 + 10, yy - 14, lw - 20, 28, fill=c_box, stroke=col, lw=1.1)
+            draw_api.text(lx0 + 14, yy - 4, s_lbl, color=c_txt, size=8, bold=True)
             draw_api.text(lx0 + 14, yy + 7, p_lbl, color=col, size=7.2, bold=False)
             draw_api.line(lx0 + lw - 10, yy, rx0 + 10, yy, color=col, lw=1.5)
-            draw_api.rect(rx0 + 10, yy - 14, rw - 20, 28, fill="#161616", stroke=col, lw=1.1)
-            draw_api.text(rx0 + 14, yy, d_lbl, color="#FFFFFF", size=8, bold=False)
+            draw_api.rect(rx0 + 10, yy - 14, rw - 20, 28, fill=c_box, stroke=col, lw=1.1)
+            draw_api.text(rx0 + 14, yy, d_lbl, color=c_txt, size=8, bold=False)
 
     else:
         rows = (
             [
-                ("AS7331-AQF (+X, 0x74)", "A1=0,A0=0 | REXT 3.3M", "LCL #1 (10мА) + Общ. I²C", "#D699FF"),
-                ("AS7331-AQF (+Y, 0x75)", "A1=0,A0=1 | REXT 3.3M", "LCL #2 (10мА) + Общ. I²C", "#D699FF"),
-                ("AS7331-AQF (-X, 0x76)", "A1=1,A0=0 | REXT 3.3M", "LCL #3 (10мА) + Общ. I²C", "#FFD700"),
-                ("AS7331-AQF (-Y, 0x77)", "A1=1,A0=1 | REXT 3.3M", "LCL #4 (10мА) + Общ. I²C", "#FFD700"),
-                ("Единая шина I²C (400 кГц)", "SDA/SCL + 2×220 Ом", "Изолятор ISO1540 -> МК КА", "#FFFFFF"),
-                ("Pt1000 (0805, вершина)", "КУ-1 кварц (без Ce!)", "I²C АЦП ADS122C04 (0x40)", "#FF2E2E"),
+                ("AS7331-AQF (+X, 0x74)", "A1=0,A0=0 | REXT 3.3M", "LCL #1 (10мА) + Общ. I²C", c_violet),
+                ("AS7331-AQF (+Y, 0x75)", "A1=0,A0=1 | REXT 3.3M", "LCL #2 (10мА) + Общ. I²C", c_violet),
+                ("AS7331-AQF (-X, 0x76)", "A1=1,A0=0 | REXT 3.3M", "LCL #3 (10мА) + Общ. I²C", c_gold),
+                ("AS7331-AQF (-Y, 0x77)", "A1=1,A0=1 | REXT 3.3M", "LCL #4 (10мА) + Общ. I²C", c_gold),
+                ("Единая шина I²C (400 кГц)", "SDA/SCL + 2×220 Ом", "Изолятор ISO1540 -> МК КА", c_wire_w),
+                ("Pt1000 (0805, вершина)", "КУ-1 кварц (без Ce!)", "I²C АЦП ADS122C04 (0x40)", c_red),
             ]
             if is_ru
             else [
-                ("AS7331-AQF (+X, 0x74)", "A1=0,A0=0 | REXT 3.3M", "LCL #1 (10mA) + Single I²C", "#D699FF"),
-                ("AS7331-AQF (+Y, 0x75)", "A1=0,A0=1 | REXT 3.3M", "LCL #2 (10mA) + Single I²C", "#D699FF"),
-                ("AS7331-AQF (-X, 0x76)", "A1=1,A0=0 | REXT 3.3M", "LCL #3 (10mA) + Single I²C", "#FFD700"),
-                ("AS7331-AQF (-Y, 0x77)", "A1=1,A0=1 | REXT 3.3M", "LCL #4 (10mA) + Single I²C", "#FFD700"),
-                ("Single I²C Bus (400 kHz)", "SDA/SCL + 2×220 Ω", "ISO1540 Isolator -> S/C MCU", "#FFFFFF"),
-                ("Pt1000 (0805, Top Hub)", "KU-1 Silica (No Ce!)", "I²C ADC ADS122C04 (0x40)", "#FF2E2E"),
+                ("AS7331-AQF (+X, 0x74)", "A1=0,A0=0 | REXT 3.3M", "LCL #1 (10mA) + Single I²C", c_violet),
+                ("AS7331-AQF (+Y, 0x75)", "A1=0,A0=1 | REXT 3.3M", "LCL #2 (10mA) + Single I²C", c_violet),
+                ("AS7331-AQF (-X, 0x76)", "A1=1,A0=0 | REXT 3.3M", "LCL #3 (10mA) + Single I²C", c_gold),
+                ("AS7331-AQF (-Y, 0x77)", "A1=1,A0=1 | REXT 3.3M", "LCL #4 (10mA) + Single I²C", c_gold),
+                ("Single I²C Bus (400 kHz)", "SDA/SCL + 2×220 Ω", "ISO1540 Isolator -> S/C MCU", c_wire_w),
+                ("Pt1000 (0805, Top Hub)", "KU-1 Silica (No Ce!)", "I²C ADC ADS122C04 (0x40)", c_red),
             ]
         )
         step_y = (lh - 55) // 6
         for i, (s_lbl, p_lbl, d_lbl, col) in enumerate(rows):
             yy = ly0 + 44 + i * step_y
-            draw_api.rect(lx0 + 10, yy - 14, lw - 20, 28, fill="#161616", stroke=col, lw=1.1)
-            draw_api.text(lx0 + 14, yy - 4, s_lbl, color="#FFFFFF", size=8, bold=True)
+            draw_api.rect(lx0 + 10, yy - 14, lw - 20, 28, fill=c_box, stroke=col, lw=1.1)
+            draw_api.text(lx0 + 14, yy - 4, s_lbl, color=c_txt, size=8, bold=True)
             draw_api.text(lx0 + 14, yy + 7, p_lbl, color=col, size=7.2, bold=False)
             draw_api.line(lx0 + lw - 10, yy, rx0 + 10, yy, color=col, lw=1.5)
-            draw_api.rect(rx0 + 10, yy - 14, rw - 20, 28, fill="#161616", stroke=col, lw=1.1)
-            draw_api.text(rx0 + 14, yy, d_lbl, color="#FFFFFF", size=8, bold=False)
+            draw_api.rect(rx0 + 10, yy - 14, rw - 20, 28, fill=c_box, stroke=col, lw=1.1)
+            draw_api.text(rx0 + 14, yy, d_lbl, color=c_txt, size=8, bold=False)
 
     note = (
         "Примечание: вся активная электроника (ТИУ, АЦП, ключи LCL, изоляторы I²C) вынесена в экранированный отсек КА."
         if is_ru
         else "Note: All active electronics (TIA, ADC, LCL switches, I2C isolators) are located inside the shielded S/C bay."
     )
-    draw_api.text(14, h - 22, note, color="#B8B8B8", size=8, bold=False)
+    draw_api.text(14, h - 22, note, color=c_dim, size=8, bold=False)
 
 
 # =============================================================================
@@ -3959,6 +4126,7 @@ class SunSensorSimulatorApp:
     def __init__(self, root):
         self.root = root
         self.lang = "RU"
+        self.theme = "dark"
         self.sensor_idx = 0
         self.adc_interface = "SPI"
         self.show_lid = True
@@ -3969,6 +4137,8 @@ class SunSensorSimulatorApp:
         self._sch_btn_spi = None
         self._sch_btn_i2c = None
         self._sch_lbl_dig = None
+        self._slider_rows = []
+        self._preset_btns = []
 
         # 3D Camera orbit state
         self.cam_yaw = 35.0
@@ -3980,7 +4150,7 @@ class SunSensorSimulatorApp:
         self.root.overrideredirect(False)
         self.root.resizable(False, False)
         self.root.geometry(f"{WIN_W}x{WIN_H}+{WIN_X}+{WIN_Y}")
-        self.root.configure(bg=BG_BLACK)
+        self.root.configure(bg=THEMES[self.theme]["bg_main"])
         self.root.title(TEXTS[self.lang]["win_title"])
 
         # Tkinter variables
@@ -3992,81 +4162,85 @@ class SunSensorSimulatorApp:
         self._setup_ttk_styles()
         self._build_ui()
         self._apply_language()
-        self._update_simulation()
+        self._apply_theme()
 
         # Guarantee exact (10, 10) window placement after layout
         self.root.update_idletasks()
         self.root.geometry(f"{WIN_W}x{WIN_H}+{WIN_X}+{WIN_Y}")
 
+    def _p(self):
+        return THEMES[self.theme]
+
     def _setup_ttk_styles(self):
         """
-        Configure ttk 'clam' theme styles for the dark high-contrast instrument UI.
+        Configure ttk 'clam' theme styles for both Dark and Light high-contrast UI themes.
         Explicitly maps `readonly`, `active`, and `focus` states on Black.TCombobox
-        so the sensor selector font renders in red (FG_RED) across Tk 8.6 and 9.0.
+        so the sensor selector font renders in red across Tk 8.6 and 9.0.
         """
+        p = self._p()
         style = ttk.Style(self.root)
         try:
             style.theme_use("clam")
         except Exception:
             pass
 
-        # Base styling for the sensor selector ComboBox (red text on dark input field)
         style.configure(
             "Black.TCombobox",
-            fieldbackground=BG_INPUT,
-            background=BG_CARD,
-            foreground=FG_RED,
-            arrowcolor=FG_YELLOW,
-            bordercolor=BORDER_YELLOW,
-            lightcolor=BORDER_YELLOW,
-            darkcolor=BORDER_YELLOW,
-            selectbackground=BG_INPUT,
-            selectforeground=FG_RED,
+            fieldbackground=p["bg_input"],
+            background=p["bg_card"],
+            foreground=p["fg_red"],
+            arrowcolor=p["fg_yellow"],
+            bordercolor=p["border_yellow"],
+            lightcolor=p["border_yellow"],
+            darkcolor=p["border_yellow"],
+            selectbackground=p["bg_input"],
+            selectforeground=p["fg_red"],
         )
-        # State map required by ttk 'clam' theme when state="readonly" is active
         style.map(
             "Black.TCombobox",
-            fieldbackground=[("readonly", BG_INPUT), ("disabled", BG_CARD)],
-            foreground=[("readonly", FG_RED), ("active", FG_RED), ("focus", FG_RED)],
-            selectbackground=[("readonly", BG_INPUT)],
-            selectforeground=[("readonly", FG_RED)],
+            fieldbackground=[("readonly", p["bg_input"]), ("disabled", p["bg_card"])],
+            foreground=[("readonly", p["fg_red"]), ("active", p["fg_red"]), ("focus", p["fg_red"])],
+            selectbackground=[("readonly", p["bg_input"])],
+            selectforeground=[("readonly", p["fg_red"])],
         )
-        # Dropdown popup Listbox colors (red items, dark-red highlight with yellow text)
-        self.root.option_add("*TCombobox*Listbox.background", BG_CARD)
-        self.root.option_add("*TCombobox*Listbox.foreground", FG_RED)
-        self.root.option_add("*TCombobox*Listbox.selectBackground", FG_RED_DARK)
-        self.root.option_add("*TCombobox*Listbox.selectForeground", FG_YELLOW)
+        self.root.option_add("*TCombobox*Listbox.background", p["bg_card"])
+        self.root.option_add("*TCombobox*Listbox.foreground", p["fg_red"])
+        self.root.option_add("*TCombobox*Listbox.selectBackground", p["bg_red_btn"])
+        self.root.option_add("*TCombobox*Listbox.selectForeground", p["fg_red_btn"])
 
-        # Notebook tab bar styling for Wiring Schematic and Angle Calculation Code tabs
-        style.configure("Black.TNotebook", background=BG_BLACK, borderwidth=1, bordercolor=BORDER_YELLOW)
+        style.configure("Black.TNotebook", background=p["bg_main"], borderwidth=1, bordercolor=p["border_yellow"])
         style.configure(
             "Black.TNotebook.Tab",
-            background=BG_CARD,
-            foreground=FG_WHITE,
+            background=p["bg_card"],
+            foreground=p["fg_primary"],
             padding=[12, 5],
             font=("Segoe UI", 9, "bold"),
-            bordercolor=BORDER_RED,
+            bordercolor=p["border_red"],
         )
         style.map(
             "Black.TNotebook.Tab",
-            background=[("selected", FG_RED_DARK), ("active", "#222222")],
-            foreground=[("selected", FG_YELLOW), ("active", FG_YELLOW)],
+            background=[("selected", p["bg_red_btn"]), ("active", p["tab_hover"])],
+            foreground=[("selected", p["fg_red_btn"]), ("active", p["fg_yellow"])],
         )
 
-    def _make_btn(self, parent, text, cmd, fg=FG_YELLOW, bg=BG_CARD, border=BORDER_YELLOW, width=None):
+    def _make_btn(self, parent, text, cmd, fg=None, bg=None, border=None, width=None):
+        p = self._p()
+        fg = p["fg_yellow"] if fg is None else fg
+        bg = p["bg_card"] if bg is None else bg
+        border = p["border_yellow"] if border is None else border
         btn = tk.Button(
             parent,
             text=text,
             command=cmd,
             fg=fg,
             bg=bg,
-            activeforeground=BG_BLACK,
-            activebackground=FG_YELLOW,
+            activeforeground=p["btn_active_fg"],
+            activebackground=p["btn_active_bg"],
             relief=tk.FLAT,
             bd=0,
             highlightthickness=1,
             highlightbackground=border,
-            highlightcolor=FG_RED,
+            highlightcolor=p["fg_red"],
             font=("Segoe UI", 9, "bold"),
             cursor="hand2",
             padx=10,
@@ -4077,213 +4251,219 @@ class SunSensorSimulatorApp:
         return btn
 
     def _build_ui(self):
+        p = self._p()
         # ---------------------------------------------------------------------
-        # TOP HEADER & TOOLBAR (Sensor ComboBox + About, Language, PDF, Exit)
+        # TOP HEADER & TOOLBAR (About, Language, Theme, PDF, Exit)
         # ---------------------------------------------------------------------
-        top_bar = tk.Frame(self.root, bg=BG_PANEL, highlightbackground=BORDER_YELLOW, highlightthickness=1)
-        top_bar.pack(side=tk.TOP, fill=tk.X, padx=6, pady=(6, 4))
+        self._top_bar = tk.Frame(self.root, bg=p["bg_panel"], highlightbackground=p["border_yellow"], highlightthickness=1)
+        self._top_bar.pack(side=tk.TOP, fill=tk.X, padx=6, pady=(6, 4))
 
         self.lbl_header = tk.Label(
-            top_bar,
+            self._top_bar,
             text="",
-            bg=BG_PANEL,
-            fg=FG_YELLOW,
+            bg=p["bg_panel"],
+            fg=p["fg_yellow"],
             font=("Segoe UI", 11, "bold"),
         )
         self.lbl_header.pack(side=tk.LEFT, padx=10, pady=6)
 
-        btn_box = tk.Frame(top_bar, bg=BG_PANEL)
-        btn_box.pack(side=tk.RIGHT, padx=8, pady=4)
+        self._btn_box = tk.Frame(self._top_bar, bg=p["bg_panel"])
+        self._btn_box.pack(side=tk.RIGHT, padx=8, pady=4)
 
-        self.btn_exit = self._make_btn(btn_box, "", self._on_exit, fg=FG_WHITE, bg=FG_RED_DARK, border=FG_RED)
+        self.btn_exit = self._make_btn(self._btn_box, "", self._on_exit, fg=p["fg_red_close"], bg=p["bg_red_btn"], border=p["fg_red"])
         self.btn_exit.pack(side=tk.RIGHT, padx=(6, 0))
 
-        self.btn_pdf = self._make_btn(btn_box, "", self._on_export_pdf, fg=FG_YELLOW, bg="#261D00", border=FG_YELLOW)
+        self.btn_pdf = self._make_btn(self._btn_box, "", self._on_export_pdf, fg=p["fg_yellow"], bg=p["bg_accent"], border=p["border_yellow"])
         self.btn_pdf.pack(side=tk.RIGHT, padx=4)
 
-        self.btn_lang = self._make_btn(btn_box, "", self._on_toggle_lang, fg=FG_WHITE, bg=BG_CARD, border=FG_WHITE)
+        self.btn_theme = self._make_btn(self._btn_box, "", self._on_toggle_theme, fg=p["fg_yellow"], bg=p["bg_card"], border=p["border_white"])
+        self.btn_theme.pack(side=tk.RIGHT, padx=4)
+
+        self.btn_lang = self._make_btn(self._btn_box, "", self._on_toggle_lang, fg=p["fg_primary"], bg=p["bg_card"], border=p["border_white"])
         self.btn_lang.pack(side=tk.RIGHT, padx=4)
 
-        self.btn_about = self._make_btn(btn_box, "", self._on_about, fg=FG_YELLOW, bg=BG_CARD, border=FG_YELLOW)
+        self.btn_about = self._make_btn(self._btn_box, "", self._on_about, fg=p["fg_yellow"], bg=p["bg_card"], border=p["border_yellow"])
         self.btn_about.pack(side=tk.RIGHT, padx=4)
 
         # Sensor Selection Sub-bar
-        sel_bar = tk.Frame(self.root, bg=BG_BLACK)
-        sel_bar.pack(side=tk.TOP, fill=tk.X, padx=6, pady=(0, 4))
+        self._sel_bar = tk.Frame(self.root, bg=p["bg_main"])
+        self._sel_bar.pack(side=tk.TOP, fill=tk.X, padx=6, pady=(0, 4))
 
-        self.lbl_sensor = tk.Label(sel_bar, text="", bg=BG_BLACK, fg=FG_WHITE, font=("Segoe UI", 10, "bold"))
+        self.lbl_sensor = tk.Label(self._sel_bar, text="", bg=p["bg_main"], fg=p["fg_primary"], font=("Segoe UI", 10, "bold"))
         self.lbl_sensor.pack(side=tk.LEFT, padx=(4, 8))
 
         self.cmb_sensor = ttk.Combobox(
-            sel_bar,
+            self._sel_bar,
             state="readonly",
             width=52,
             style="Black.TCombobox",
-            foreground=FG_RED,
+            foreground=p["fg_red"],
             font=("Segoe UI", 10, "bold"),
         )
         self.cmb_sensor.pack(side=tk.LEFT, padx=2)
         self.cmb_sensor.bind("<<ComboboxSelected>>", self._on_sensor_changed)
 
         # ADC interface switch (SPI: ADS124S08 / I2C: 2x ADS122C04) + Generate E3 Schematic button
-        self.lbl_adc = tk.Label(sel_bar, text="", bg=BG_BLACK, fg=FG_DIM, font=("Segoe UI", 9, "bold"))
+        self.lbl_adc = tk.Label(self._sel_bar, text="", bg=p["bg_main"], fg=p["fg_dim"], font=("Segoe UI", 9, "bold"))
         self.lbl_adc.pack(side=tk.LEFT, padx=(12, 4))
 
-        self.btn_adc_spi = self._make_btn(sel_bar, "", lambda: self._set_adc_interface("SPI"), fg=BG_BLACK, bg=FG_YELLOW, border=FG_YELLOW)
+        self.btn_adc_spi = self._make_btn(self._sel_bar, "", lambda: self._set_adc_interface("SPI"), fg=p["adc_spi_fg"], bg=p["adc_spi_bg"], border=p["border_yellow"])
         self.btn_adc_spi.pack(side=tk.LEFT, padx=2)
 
-        self.btn_adc_i2c = self._make_btn(sel_bar, "", lambda: self._set_adc_interface("I2C"), fg=FG_WHITE, bg=BG_CARD, border="#66D9EF")
+        self.btn_adc_i2c = self._make_btn(self._sel_bar, "", lambda: self._set_adc_interface("I2C"), fg=p["fg_primary"], bg=p["bg_card"], border=p["fg_cyan"])
         self.btn_adc_i2c.pack(side=tk.LEFT, padx=2)
 
-        self.lbl_adc_digital = tk.Label(sel_bar, text="", bg="#1E1800", fg=FG_YELLOW, font=("Consolas", 9, "bold"), padx=6, pady=3)
+        self.lbl_adc_digital = tk.Label(self._sel_bar, text="", bg=p["adc_dig_bg"], fg=p["adc_dig_fg"], font=("Consolas", 9, "bold"), padx=6, pady=3)
 
-        self.btn_specs = self._make_btn(sel_bar, "", self._on_open_specs, fg=FG_WHITE, bg=BG_CARD, border=FG_YELLOW)
+        self.btn_specs = self._make_btn(self._sel_bar, "", self._on_open_specs, fg=p["fg_primary"], bg=p["bg_card"], border=p["border_yellow"])
         self.btn_specs.pack(side=tk.RIGHT, padx=(4, 4))
 
-        self.btn_schematic = self._make_btn(sel_bar, "", self._on_open_schematic, fg=FG_YELLOW, bg="#261D00", border=FG_YELLOW)
+        self.btn_schematic = self._make_btn(self._sel_bar, "", self._on_open_schematic, fg=p["fg_yellow"], bg=p["bg_accent"], border=p["border_yellow"])
         self.btn_schematic.pack(side=tk.RIGHT, padx=(8, 4))
 
         # ---------------------------------------------------------------------
         # MAIN 3-COLUMN WORKSPACE
         # ---------------------------------------------------------------------
-        workspace = tk.Frame(self.root, bg=BG_BLACK)
-        workspace.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=6, pady=2)
+        self._workspace = tk.Frame(self.root, bg=p["bg_main"])
+        self._workspace.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=6, pady=2)
 
         # === COLUMN 1 (LEFT): 3D Sensor & Sun Viewport + Sun Controls ===
-        col_left = tk.Frame(workspace, bg=BG_BLACK, width=500)
-        col_left.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 5))
-        col_left.pack_propagate(False)
+        self._col_left = tk.Frame(self._workspace, bg=p["bg_main"], width=500)
+        self._col_left.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 5))
+        self._col_left.pack_propagate(False)
 
         self.frm_3d = tk.LabelFrame(
-            col_left, text="", bg=BG_PANEL, fg=FG_YELLOW, font=("Segoe UI", 9, "bold"),
-            bd=1, relief=tk.SOLID, highlightbackground=BORDER_YELLOW, highlightthickness=1
+            self._col_left, text="", bg=p["bg_panel"], fg=p["fg_yellow"], font=("Segoe UI", 9, "bold"),
+            bd=1, relief=tk.SOLID, highlightbackground=p["border_yellow"], highlightthickness=1
         )
         self.frm_3d.pack(side=tk.TOP, fill=tk.X, pady=(0, 5))
 
-        self.cv_3d = tk.Canvas(self.frm_3d, width=486, height=405, bg=BG_BLACK, highlightthickness=0)
+        self.cv_3d = tk.Canvas(self.frm_3d, width=486, height=405, bg=p["bg_canvas"], highlightthickness=0)
         self.cv_3d.pack(padx=4, pady=(4, 2))
         self.cv_3d.bind("<ButtonPress-1>", self._on_3d_press)
         self.cv_3d.bind("<B1-Motion>", self._on_3d_drag)
         self.cv_3d.bind("<MouseWheel>", self._on_3d_wheel)
 
-        cam_bar = tk.Frame(self.frm_3d, bg=BG_PANEL)
-        cam_bar.pack(fill=tk.X, padx=4, pady=(2, 4))
+        self._cam_bar = tk.Frame(self.frm_3d, bg=p["bg_panel"])
+        self._cam_bar.pack(fill=tk.X, padx=4, pady=(2, 4))
 
-        self.btn_cam_iso = self._make_btn(cam_bar, "ISO", lambda: self._set_cam(35.0, 26.0, 5.2), width=6)
+        self.btn_cam_iso = self._make_btn(self._cam_bar, "ISO", lambda: self._set_cam(35.0, 26.0, 5.2), width=6)
         self.btn_cam_iso.pack(side=tk.LEFT, padx=2)
-        self.btn_cam_top = self._make_btn(cam_bar, "TOP", lambda: self._set_cam(0.0, 89.0, 5.5), width=7)
+        self.btn_cam_top = self._make_btn(self._cam_bar, "TOP", lambda: self._set_cam(0.0, 89.0, 5.5), width=7)
         self.btn_cam_top.pack(side=tk.LEFT, padx=2)
-        self.btn_cam_side = self._make_btn(cam_bar, "SIDE", lambda: self._set_cam(0.0, 4.0, 5.2), width=7)
+        self.btn_cam_side = self._make_btn(self._cam_bar, "SIDE", lambda: self._set_cam(0.0, 4.0, 5.2), width=7)
         self.btn_cam_side.pack(side=tk.LEFT, padx=2)
-        self.btn_cam_lid = self._make_btn(cam_bar, "", self._toggle_lid, fg=FG_WHITE, border=FG_RED)
+        self.btn_cam_lid = self._make_btn(self._cam_bar, "", self._toggle_lid, fg=p["fg_primary"], border=p["fg_red"])
         self.btn_cam_lid.pack(side=tk.LEFT, padx=2)
-        self.btn_cam_rst = self._make_btn(cam_bar, "", lambda: self._set_cam(35.0, 26.0, 5.2), fg=FG_YELLOW)
+        self.btn_cam_rst = self._make_btn(self._cam_bar, "", lambda: self._set_cam(35.0, 26.0, 5.2), fg=p["fg_yellow"])
         self.btn_cam_rst.pack(side=tk.RIGHT, padx=2)
 
         # Sun Position & Environment Controls Frame
         self.frm_sun = tk.LabelFrame(
-            col_left, text="", bg=BG_PANEL, fg=FG_RED, font=("Segoe UI", 9, "bold"),
-            bd=1, relief=tk.SOLID, highlightbackground=BORDER_RED, highlightthickness=1
+            self._col_left, text="", bg=p["bg_panel"], fg=p["fg_red"], font=("Segoe UI", 9, "bold"),
+            bd=1, relief=tk.SOLID, highlightbackground=p["border_red"], highlightthickness=1
         )
         self.frm_sun.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
-        self.lbl_tx = self._add_slider_row(self.frm_sun, self.var_tx, -60.0, 60.0, 0.5, FG_YELLOW)
-        self.lbl_ty = self._add_slider_row(self.frm_sun, self.var_ty, -60.0, 60.0, 0.5, FG_YELLOW)
-        self.lbl_flux = self._add_slider_row(self.frm_sun, self.var_flux, 200.0, 1450.0, 10.0, FG_WHITE)
-        self.lbl_temp = self._add_slider_row(self.frm_sun, self.var_temp, -60.0, 115.0, 1.0, FG_WHITE)
+        self.lbl_tx = self._add_slider_row(self.frm_sun, self.var_tx, -60.0, 60.0, 0.5, "fg_yellow")
+        self.lbl_ty = self._add_slider_row(self.frm_sun, self.var_ty, -60.0, 60.0, 0.5, "fg_yellow")
+        self.lbl_flux = self._add_slider_row(self.frm_sun, self.var_flux, 200.0, 1450.0, 10.0, "fg_primary")
+        self.lbl_temp = self._add_slider_row(self.frm_sun, self.var_temp, -60.0, 115.0, 1.0, "fg_primary")
 
-        preset_bar = tk.Frame(self.frm_sun, bg=BG_PANEL)
-        preset_bar.pack(fill=tk.X, padx=6, pady=(4, 4))
+        self._preset_bar = tk.Frame(self.frm_sun, bg=p["bg_panel"])
+        self._preset_bar.pack(fill=tk.X, padx=6, pady=(4, 4))
 
+        self._preset_btns = []
         for p_lbl, px, py in [("0°, 0°", 0.0, 0.0), ("+15°, -10°", 15.0, -10.0), ("-25°, +20°", -25.0, 20.0), ("+40°, -35°", 40.0, -35.0)]:
-            b = self._make_btn(preset_bar, p_lbl, lambda x=px, y=py: self._set_sun_angles(x, y), fg=FG_WHITE, border=BORDER_WHITE)
+            b = self._make_btn(self._preset_bar, p_lbl, lambda x=px, y=py: self._set_sun_angles(x, y), fg=p["fg_primary"], border=p["border_white"])
             b.pack(side=tk.LEFT, padx=2)
+            self._preset_btns.append(b)
 
-        self.btn_sweep = self._make_btn(preset_bar, "", self._toggle_sweep, fg=FG_YELLOW, bg=FG_RED_DARK, border=FG_RED)
+        self.btn_sweep = self._make_btn(self._preset_bar, "", self._toggle_sweep, fg=p["fg_red_btn"], bg=p["bg_red_btn"], border=p["fg_red"])
         self.btn_sweep.pack(side=tk.RIGHT, padx=2)
 
         # === COLUMN 2 (CENTER): Computed Angles & Live Sensor Telemetry ===
-        col_mid = tk.Frame(workspace, bg=BG_BLACK, width=350)
-        col_mid.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 5))
-        col_mid.pack_propagate(False)
+        self._col_mid = tk.Frame(self._workspace, bg=p["bg_main"], width=350)
+        self._col_mid.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 5))
+        self._col_mid.pack_propagate(False)
 
         self.frm_calc = tk.LabelFrame(
-            col_mid, text="", bg=BG_PANEL, fg=FG_YELLOW, font=("Segoe UI", 9, "bold"),
-            bd=1, relief=tk.SOLID, highlightbackground=BORDER_YELLOW, highlightthickness=1
+            self._col_mid, text="", bg=p["bg_panel"], fg=p["fg_yellow"], font=("Segoe UI", 9, "bold"),
+            bd=1, relief=tk.SOLID, highlightbackground=p["border_yellow"], highlightthickness=1
         )
         self.frm_calc.pack(side=tk.TOP, fill=tk.X, pady=(0, 5))
 
-        grid_c = tk.Frame(self.frm_calc, bg=BG_PANEL)
-        grid_c.pack(fill=tk.X, padx=8, pady=6)
+        self._grid_c = tk.Frame(self.frm_calc, bg=p["bg_panel"])
+        self._grid_c.pack(fill=tk.X, padx=8, pady=6)
 
-        self.lbl_calc_x_t = tk.Label(grid_c, text="", bg=BG_PANEL, fg=FG_WHITE, font=("Segoe UI", 9, "bold"))
+        self.lbl_calc_x_t = tk.Label(self._grid_c, text="", bg=p["bg_panel"], fg=p["fg_primary"], font=("Segoe UI", 9, "bold"))
         self.lbl_calc_x_t.grid(row=0, column=0, sticky="w", pady=2)
-        self.lbl_calc_x_v = tk.Label(grid_c, text="+0.000°", bg=BG_PANEL, fg=FG_YELLOW, font=("Consolas", 14, "bold"))
+        self.lbl_calc_x_v = tk.Label(self._grid_c, text="+0.000°", bg=p["bg_panel"], fg=p["fg_yellow"], font=("Consolas", 14, "bold"))
         self.lbl_calc_x_v.grid(row=0, column=1, sticky="e", padx=6)
 
-        self.lbl_calc_y_t = tk.Label(grid_c, text="", bg=BG_PANEL, fg=FG_WHITE, font=("Segoe UI", 9, "bold"))
+        self.lbl_calc_y_t = tk.Label(self._grid_c, text="", bg=p["bg_panel"], fg=p["fg_primary"], font=("Segoe UI", 9, "bold"))
         self.lbl_calc_y_t.grid(row=1, column=0, sticky="w", pady=2)
-        self.lbl_calc_y_v = tk.Label(grid_c, text="+0.000°", bg=BG_PANEL, fg=FG_YELLOW, font=("Consolas", 14, "bold"))
+        self.lbl_calc_y_v = tk.Label(self._grid_c, text="+0.000°", bg=p["bg_panel"], fg=p["fg_yellow"], font=("Consolas", 14, "bold"))
         self.lbl_calc_y_v.grid(row=1, column=1, sticky="e", padx=6)
 
-        self.lbl_err_t = tk.Label(grid_c, text="", bg=BG_PANEL, fg=FG_DIM, font=("Segoe UI", 9))
+        self.lbl_err_t = tk.Label(self._grid_c, text="", bg=p["bg_panel"], fg=p["fg_dim"], font=("Segoe UI", 9))
         self.lbl_err_t.grid(row=2, column=0, sticky="w", pady=2)
-        self.lbl_err_v = tk.Label(grid_c, text="0.000°, 0.000°", bg=BG_PANEL, fg=FG_WHITE, font=("Consolas", 9, "bold"))
+        self.lbl_err_v = tk.Label(self._grid_c, text="0.000°, 0.000°", bg=p["bg_panel"], fg=p["fg_primary"], font=("Consolas", 9, "bold"))
         self.lbl_err_v.grid(row=2, column=1, sticky="e", padx=6)
 
-        self.lbl_norm_t = tk.Label(grid_c, text="", bg=BG_PANEL, fg=FG_DIM, font=("Segoe UI", 9))
+        self.lbl_norm_t = tk.Label(self._grid_c, text="", bg=p["bg_panel"], fg=p["fg_dim"], font=("Segoe UI", 9))
         self.lbl_norm_t.grid(row=3, column=0, sticky="w", pady=2)
-        self.lbl_norm_v = tk.Label(grid_c, text="+0.000, +0.000", bg=BG_PANEL, fg=FG_YELLOW, font=("Consolas", 9, "bold"))
+        self.lbl_norm_v = tk.Label(self._grid_c, text="+0.000, +0.000", bg=p["bg_panel"], fg=p["fg_yellow"], font=("Consolas", 9, "bold"))
         self.lbl_norm_v.grid(row=3, column=1, sticky="e", padx=6)
 
-        self.lbl_fov_t = tk.Label(grid_c, text="", bg=BG_PANEL, fg=FG_DIM, font=("Segoe UI", 9))
+        self.lbl_fov_t = tk.Label(self._grid_c, text="", bg=p["bg_panel"], fg=p["fg_dim"], font=("Segoe UI", 9))
         self.lbl_fov_t.grid(row=4, column=0, sticky="w", pady=(4, 2))
-        self.lbl_fov_v = tk.Label(grid_c, text="", bg=BG_CARD, fg=FG_YELLOW, font=("Segoe UI", 9, "bold"), padx=6, pady=2)
+        self.lbl_fov_v = tk.Label(self._grid_c, text="", bg=p["bg_card"], fg=p["fg_yellow"], font=("Segoe UI", 9, "bold"), padx=6, pady=2)
         self.lbl_fov_v.grid(row=4, column=1, sticky="e", padx=6, pady=(4, 2))
-        grid_c.columnconfigure(1, weight=1)
+        self._grid_c.columnconfigure(1, weight=1)
 
         self.frm_telem = tk.LabelFrame(
-            col_mid, text="", bg=BG_PANEL, fg=FG_YELLOW, font=("Segoe UI", 9, "bold"),
-            bd=1, relief=tk.SOLID, highlightbackground=BORDER_RED, highlightthickness=1
+            self._col_mid, text="", bg=p["bg_panel"], fg=p["fg_yellow"], font=("Segoe UI", 9, "bold"),
+            bd=1, relief=tk.SOLID, highlightbackground=p["border_red"], highlightthickness=1
         )
         self.frm_telem.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
-        self.cv_telem = tk.Canvas(self.frm_telem, width=336, height=480, bg=BG_BLACK, highlightthickness=0)
+        self.cv_telem = tk.Canvas(self.frm_telem, width=336, height=480, bg=p["bg_main"], highlightthickness=0)
         self.cv_telem.pack(fill=tk.BOTH, expand=True, padx=4, pady=4)
 
         # === COLUMN 3 (RIGHT): Notebook (Wiring Schematic + Angle Calculation Code) ===
-        col_right = tk.Frame(workspace, bg=BG_BLACK)
-        col_right.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        self._col_right = tk.Frame(self._workspace, bg=p["bg_main"])
+        self._col_right.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
-        self.nb = ttk.Notebook(col_right, style="Black.TNotebook")
+        self.nb = ttk.Notebook(self._col_right, style="Black.TNotebook")
         self.nb.pack(fill=tk.BOTH, expand=True)
 
-        self.tab_wire_frm = tk.Frame(self.nb, bg=BG_BLACK)
+        self.tab_wire_frm = tk.Frame(self.nb, bg=p["bg_main"])
         self.nb.add(self.tab_wire_frm, text="")
 
-        self.cv_wire = tk.Canvas(self.tab_wire_frm, width=482, height=665, bg=BG_BLACK, highlightthickness=0)
+        self.cv_wire = tk.Canvas(self.tab_wire_frm, width=482, height=665, bg=p["bg_main"], highlightthickness=0)
         self.cv_wire.pack(fill=tk.BOTH, expand=True, padx=3, pady=3)
 
-        self.tab_code_frm = tk.Frame(self.nb, bg=BG_BLACK)
+        self.tab_code_frm = tk.Frame(self.nb, bg=p["bg_main"])
         self.nb.add(self.tab_code_frm, text="")
 
-        code_top = tk.Frame(self.tab_code_frm, bg=BG_PANEL)
-        code_top.pack(fill=tk.X, padx=4, pady=(4, 2))
-        self.btn_copy_code = self._make_btn(code_top, "", self._copy_code, fg=FG_YELLOW, border=FG_YELLOW)
+        self._code_top = tk.Frame(self.tab_code_frm, bg=p["bg_panel"])
+        self._code_top.pack(fill=tk.X, padx=4, pady=(4, 2))
+        self.btn_copy_code = self._make_btn(self._code_top, "", self._copy_code, fg=p["fg_yellow"], border=p["border_yellow"])
         self.btn_copy_code.pack(side=tk.RIGHT, padx=4, pady=2)
 
         self.txt_code = tk.Text(
             self.tab_code_frm,
-            bg=BG_BLACK,
-            fg=FG_WHITE,
-            insertbackground=FG_YELLOW,
-            selectbackground=FG_RED_DARK,
-            selectforeground=FG_YELLOW,
+            bg=p["bg_main"],
+            fg=p["fg_primary"],
+            insertbackground=p["fg_yellow"],
+            selectbackground=p["bg_red_btn"],
+            selectforeground=p["fg_red_btn"],
             font=("Consolas", 9),
             wrap=tk.NONE,
             bd=1,
             relief=tk.SOLID,
-            highlightbackground=BORDER_YELLOW,
+            highlightbackground=p["border_yellow"],
             highlightthickness=1,
         )
         self.txt_code.pack(fill=tk.BOTH, expand=True, padx=4, pady=(0, 4))
@@ -4295,25 +4475,26 @@ class SunSensorSimulatorApp:
         self.lbl_status = tk.Label(
             self.root,
             text="",
-            bg=BG_PANEL,
-            fg=FG_WHITE,
+            bg=p["bg_panel"],
+            fg=p["fg_primary"],
             anchor="w",
             font=("Segoe UI", 8),
             padx=10,
             pady=3,
-            highlightbackground=BORDER_RED,
+            highlightbackground=p["border_red"],
             highlightthickness=1,
         )
         self.lbl_status.pack(side=tk.BOTTOM, fill=tk.X, padx=6, pady=(2, 6))
 
-    def _add_slider_row(self, parent, var, vmin, vmax, res, val_color):
-        row = tk.Frame(parent, bg=BG_PANEL)
+    def _add_slider_row(self, parent, var, vmin, vmax, res, val_color_key):
+        p = self._p()
+        row = tk.Frame(parent, bg=p["bg_panel"])
         row.pack(fill=tk.X, padx=6, pady=2)
 
-        lbl = tk.Label(row, text="", width=20, anchor="w", bg=BG_PANEL, fg=FG_WHITE, font=("Segoe UI", 9, "bold"))
+        lbl = tk.Label(row, text="", width=20, anchor="w", bg=p["bg_panel"], fg=p["fg_primary"], font=("Segoe UI", 9, "bold"))
         lbl.pack(side=tk.LEFT)
 
-        val_lbl = tk.Label(row, textvariable=var, width=7, anchor="e", bg=BG_INPUT, fg=val_color, font=("Consolas", 9, "bold"))
+        val_lbl = tk.Label(row, textvariable=var, width=7, anchor="e", bg=p["bg_input"], fg=p[val_color_key], font=("Consolas", 9, "bold"))
         val_lbl.pack(side=tk.RIGHT, padx=(4, 0))
 
         scl = tk.Scale(
@@ -4324,22 +4505,24 @@ class SunSensorSimulatorApp:
             resolution=res,
             orient=tk.HORIZONTAL,
             showvalue=False,
-            bg=BG_PANEL,
-            fg=FG_YELLOW,
-            troughcolor=BG_INPUT,
-            activebackground=FG_RED,
+            bg=p["bg_panel"],
+            fg=p["fg_yellow"],
+            troughcolor=p["bg_input"],
+            activebackground=p["fg_red"],
             highlightthickness=0,
             bd=0,
             sliderlength=16,
             command=lambda _v: self._update_simulation(),
         )
         scl.pack(side=tk.RIGHT, fill=tk.X, expand=True, padx=4)
+        self._slider_rows.append((row, lbl, val_lbl, scl, val_color_key))
         return lbl
 
     def _configure_code_tags(self):
-        self.txt_code.tag_configure("comment", foreground=FG_YELLOW)
-        self.txt_code.tag_configure("keyword", foreground=FG_RED, font=("Consolas", 9, "bold"))
-        self.txt_code.tag_configure("normal", foreground=FG_WHITE)
+        p = self._p()
+        self.txt_code.tag_configure("comment", foreground=p["fg_yellow"])
+        self.txt_code.tag_configure("keyword", foreground=p["fg_red"], font=("Consolas", 9, "bold"))
+        self.txt_code.tag_configure("normal", foreground=p["fg_primary"])
 
     def _populate_code_viewer(self):
         code = CODE_LISTINGS[self.sensor_idx]
@@ -4359,7 +4542,7 @@ class SunSensorSimulatorApp:
         self.txt_code.configure(state=tk.DISABLED)
 
     # -------------------------------------------------------------------------
-    # LANGUAGE & UI REFRESH
+    # LANGUAGE, THEME & UI REFRESH
     # -------------------------------------------------------------------------
     def _apply_language(self):
         t = TEXTS[self.lang]
@@ -4368,6 +4551,7 @@ class SunSensorSimulatorApp:
         self.lbl_sensor.configure(text=t["sensor_lbl"])
         self.btn_about.configure(text=t["btn_about"])
         self.btn_lang.configure(text=t["btn_lang"])
+        self.btn_theme.configure(text=t["btn_theme_dark"] if self.theme == "dark" else t["btn_theme_light"])
         self.btn_pdf.configure(text=t["btn_pdf"])
         self.btn_exit.configure(text=t["btn_exit"])
         self.lbl_adc.configure(text=t["adc_lbl"])
@@ -4412,6 +4596,102 @@ class SunSensorSimulatorApp:
         self._redraw_wiring()
         self._update_simulation()
 
+    def _style_btn(self, btn, fg, bg, border):
+        p = self._p()
+        btn.configure(
+            fg=fg,
+            bg=bg,
+            activeforeground=p["btn_active_fg"],
+            activebackground=p["btn_active_bg"],
+            highlightbackground=border,
+            highlightcolor=p["fg_red"],
+        )
+
+    def _apply_theme(self):
+        """Re-apply Dark or Light theme palette across all Tkinter widgets, ttk styles, and canvases."""
+        p = self._p()
+        t = TEXTS[self.lang]
+        self._setup_ttk_styles()
+        self.root.configure(bg=p["bg_main"])
+
+        self._top_bar.configure(bg=p["bg_panel"], highlightbackground=p["border_yellow"])
+        self.lbl_header.configure(bg=p["bg_panel"], fg=p["fg_yellow"])
+        self._btn_box.configure(bg=p["bg_panel"])
+        self._style_btn(self.btn_exit, p["fg_red_close"], p["bg_red_btn"], p["fg_red"])
+        self._style_btn(self.btn_pdf, p["fg_yellow"], p["bg_accent"], p["border_yellow"])
+        self._style_btn(self.btn_theme, p["fg_yellow"], p["bg_card"], p["border_white"])
+        self.btn_theme.configure(text=t["btn_theme_dark"] if self.theme == "dark" else t["btn_theme_light"])
+        self._style_btn(self.btn_lang, p["fg_primary"], p["bg_card"], p["border_white"])
+        self._style_btn(self.btn_about, p["fg_yellow"], p["bg_card"], p["border_yellow"])
+
+        self._sel_bar.configure(bg=p["bg_main"])
+        self.lbl_sensor.configure(bg=p["bg_main"], fg=p["fg_primary"])
+        self.cmb_sensor.configure(foreground=p["fg_red"])
+        self.lbl_adc.configure(bg=p["bg_main"], fg=p["fg_dim"])
+        self.lbl_adc_digital.configure(bg=p["adc_dig_bg"], fg=p["adc_dig_fg"])
+        self._style_btn(self.btn_specs, p["fg_primary"], p["bg_card"], p["border_yellow"])
+        self._style_btn(self.btn_schematic, p["fg_yellow"], p["bg_accent"], p["border_yellow"])
+
+        self._workspace.configure(bg=p["bg_main"])
+        self._col_left.configure(bg=p["bg_main"])
+        self._col_mid.configure(bg=p["bg_main"])
+        self._col_right.configure(bg=p["bg_main"])
+
+        self.frm_3d.configure(bg=p["bg_panel"], fg=p["fg_yellow"], highlightbackground=p["border_yellow"])
+        self.cv_3d.configure(bg=p["bg_canvas"])
+        self._cam_bar.configure(bg=p["bg_panel"])
+        self._style_btn(self.btn_cam_iso, p["fg_yellow"], p["bg_card"], p["border_yellow"])
+        self._style_btn(self.btn_cam_top, p["fg_yellow"], p["bg_card"], p["border_yellow"])
+        self._style_btn(self.btn_cam_side, p["fg_yellow"], p["bg_card"], p["border_yellow"])
+        self._style_btn(self.btn_cam_lid, p["fg_primary"], p["bg_card"], p["fg_red"])
+        self._style_btn(self.btn_cam_rst, p["fg_yellow"], p["bg_card"], p["border_white"])
+
+        self.frm_sun.configure(bg=p["bg_panel"], fg=p["fg_red"], highlightbackground=p["border_red"])
+        for row, lbl, val_lbl, scl, val_key in self._slider_rows:
+            row.configure(bg=p["bg_panel"])
+            lbl.configure(bg=p["bg_panel"], fg=p["fg_primary"])
+            val_lbl.configure(bg=p["bg_input"], fg=p[val_key])
+            scl.configure(bg=p["bg_panel"], fg=p["fg_yellow"], troughcolor=p["bg_input"], activebackground=p["fg_red"])
+        self._preset_bar.configure(bg=p["bg_panel"])
+        for b in self._preset_btns:
+            self._style_btn(b, p["fg_primary"], p["bg_card"], p["border_white"])
+        self._style_btn(self.btn_sweep, p["fg_red_btn"], p["bg_red_btn"], p["fg_red"])
+
+        self.frm_calc.configure(bg=p["bg_panel"], fg=p["fg_yellow"], highlightbackground=p["border_yellow"])
+        self._grid_c.configure(bg=p["bg_panel"])
+        self.lbl_calc_x_t.configure(bg=p["bg_panel"], fg=p["fg_primary"])
+        self.lbl_calc_x_v.configure(bg=p["bg_panel"], fg=p["fg_yellow"])
+        self.lbl_calc_y_t.configure(bg=p["bg_panel"], fg=p["fg_primary"])
+        self.lbl_calc_y_v.configure(bg=p["bg_panel"], fg=p["fg_yellow"])
+        self.lbl_err_t.configure(bg=p["bg_panel"], fg=p["fg_dim"])
+        self.lbl_err_v.configure(bg=p["bg_panel"], fg=p["fg_primary"])
+        self.lbl_norm_t.configure(bg=p["bg_panel"], fg=p["fg_dim"])
+        self.lbl_norm_v.configure(bg=p["bg_panel"], fg=p["fg_yellow"])
+        self.lbl_fov_t.configure(bg=p["bg_panel"], fg=p["fg_dim"])
+
+        self.frm_telem.configure(bg=p["bg_panel"], fg=p["fg_yellow"], highlightbackground=p["border_red"])
+        self.cv_telem.configure(bg=p["bg_main"])
+
+        self.tab_wire_frm.configure(bg=p["bg_main"])
+        self.cv_wire.configure(bg=p["bg_main"])
+        self.tab_code_frm.configure(bg=p["bg_main"])
+        self._code_top.configure(bg=p["bg_panel"])
+        self._style_btn(self.btn_copy_code, p["fg_yellow"], p["bg_card"], p["border_yellow"])
+        self.txt_code.configure(
+            bg=p["bg_main"],
+            fg=p["fg_primary"],
+            insertbackground=p["fg_yellow"],
+            selectbackground=p["bg_red_btn"],
+            selectforeground=p["fg_red_btn"],
+            highlightbackground=p["border_yellow"],
+        )
+        self._configure_code_tags()
+        self.lbl_status.configure(bg=p["bg_panel"], fg=p["fg_primary"], highlightbackground=p["border_red"])
+
+        self._refresh_adc_controls()
+        self._redraw_wiring()
+        self._update_simulation()
+
     # -------------------------------------------------------------------------
     # SIMULATION UPDATE, 3D VIEWPORT & TELEMETRY BARS
     # -------------------------------------------------------------------------
@@ -4423,6 +4703,7 @@ class SunSensorSimulatorApp:
 
         res = simulate_sensor(self.sensor_idx, tx, ty, flux, temp)
         t = TEXTS[self.lang]
+        p = self._p()
 
         self.lbl_calc_x_v.configure(text=f"{res['tx_calc']:+7.3f}°")
         self.lbl_calc_y_v.configure(text=f"{res['ty_calc']:+7.3f}°")
@@ -4432,16 +4713,17 @@ class SunSensorSimulatorApp:
         self.lbl_norm_v.configure(text=f"{res['sx']:+.4f}, {res['sy']:+.4f}")
 
         if res["status"] == "OK":
-            self.lbl_fov_v.configure(text=t["fov_ok"], fg=FG_YELLOW, bg="#241D00")
+            self.lbl_fov_v.configure(text=t["fov_ok"], fg=p["fov_ok_fg"], bg=p["fov_ok_bg"])
         elif res["status"] == "EDGE":
-            self.lbl_fov_v.configure(text=t["fov_edge"], fg=FG_WHITE, bg=FG_RED_DARK)
+            self.lbl_fov_v.configure(text=t["fov_edge"], fg=p["fov_edge_fg"], bg=p["fov_edge_bg"])
         else:
-            self.lbl_fov_v.configure(text=t["fov_out"], fg=FG_RED, bg="#2B0000")
+            self.lbl_fov_v.configure(text=t["fov_out"], fg=p["fov_out_fg"], bg=p["fov_out_bg"])
 
         self._draw_telemetry_bars(res["channels"])
         self._draw_3d_viewport(tx, ty)
 
     def _draw_telemetry_bars(self, channels):
+        p = self._p()
         cv = self.cv_telem
         cv.delete("all")
         w = int(cv.winfo_reqwidth())
@@ -4451,22 +4733,24 @@ class SunSensorSimulatorApp:
 
         for idx, (name, val_txt, adc_cnt, frac) in enumerate(channels):
             y0 = 10 + idx * step
-            cv.create_rectangle(4, y0, w - 6, y0 + step - 8, fill="#0F0F0F", outline="#333333", width=1)
-            cv.create_text(12, y0 + 13, text=name, fill=FG_WHITE, anchor="w", font=("Consolas", 9, "bold"))
-            cv.create_text(w - 14, y0 + 13, text=val_txt, fill=FG_YELLOW, anchor="e", font=("Consolas", 9, "bold"))
+            cv.create_rectangle(4, y0, w - 6, y0 + step - 8, fill=p["telem_card"], outline=p["telem_border"], width=1)
+            cv.create_text(12, y0 + 13, text=name, fill=p["fg_primary"], anchor="w", font=("Consolas", 9, "bold"))
+            cv.create_text(w - 14, y0 + 13, text=val_txt, fill=p["fg_yellow"], anchor="e", font=("Consolas", 9, "bold"))
 
             bx0, bx1 = 12, w - 95
             by0, by1 = y0 + 26, y0 + 40
-            cv.create_rectangle(bx0, by0, bx1, by1, fill="#1E1E1E", outline="#555555", width=1)
+            cv.create_rectangle(bx0, by0, bx1, by1, fill=p["telem_track"], outline=p["telem_track_bdr"], width=1)
             f_clamped = max(0.0, min(1.0, frac))
-            bar_col = FG_RED if f_clamped > 0.95 else FG_YELLOW
+            bar_col = p["fg_red"] if f_clamped > 0.95 else p["fg_yellow"]
             if f_clamped > 0.005:
                 cv.create_rectangle(bx0 + 1, by0 + 1, bx0 + 1 + (bx1 - bx0 - 2) * f_clamped, by1 - 1, fill=bar_col, outline="")
 
-            cv.create_text(w - 14, (by0 + by1) // 2, text=f"ADC:{adc_cnt:5d}", fill=FG_DIM, anchor="e", font=("Consolas", 8))
+            cv.create_text(w - 14, (by0 + by1) // 2, text=f"ADC:{adc_cnt:5d}", fill=p["fg_dim"], anchor="e", font=("Consolas", 8))
 
     def _draw_3d_viewport(self, tx_deg, ty_deg):
         """Render the 3D sensor housing, internal photodiodes, and AM0 Sun vector using layered backface-culled sorting."""
+        p = self._p()
+        is_light = (self.theme == "light")
         cv = self.cv_3d
         cv.delete("all")
         w = int(cv.winfo_reqwidth())
@@ -4474,8 +4758,8 @@ class SunSensorSimulatorApp:
         cx2, cy2 = w * 0.50, h * 0.70
 
         # Subtle background optical crosshair guides
-        cv.create_line(12, cy2, w - 12, cy2, fill="#1F1F1F", dash=(3, 4))
-        cv.create_line(cx2, 12, cx2, h - 12, fill="#1F1F1F", dash=(3, 4))
+        cv.create_line(12, cy2, w - 12, cy2, fill=p["crosshair"], dash=(3, 4))
+        cv.create_line(cx2, 12, cx2, h - 12, fill=p["crosshair"], dash=(3, 4))
 
         prims = build_3d_scene_primitives(self.sensor_idx, tx_deg, ty_deg, show_lid=self.show_lid)
         render_list = prepare_3d_render_list(
@@ -4486,24 +4770,27 @@ class SunSensorSimulatorApp:
             if it[1] == "poly":
                 _, _, pts2, fcol, ecol, lw = it
                 flat = [coord for xy in pts2 for coord in xy]
-                cv.create_polygon(*flat, fill=fcol, outline=ecol, width=lw)
+                eff_ecol = _adapt_light_stroke(ecol) if is_light else ecol
+                cv.create_polygon(*flat, fill=fcol, outline=eff_ecol, width=lw)
             elif it[1] == "line":
                 _, _, q1, q2, lcol, lw = it
-                cv.create_line(q1[0], q1[1], q2[0], q2[1], fill=lcol, width=lw)
+                eff_lcol = _adapt_light_stroke(lcol) if is_light else lcol
+                cv.create_line(q1[0], q1[1], q2[0], q2[1], fill=eff_lcol, width=lw)
             elif it[1] == "sun":
                 _, _, qs, r2 = it
-                cv.create_oval(qs[0] - r2 * 1.45, qs[1] - r2 * 1.45, qs[0] + r2 * 1.45, qs[1] + r2 * 1.45, outline=FG_RED, width=1.5, dash=(3, 2))
-                cv.create_oval(qs[0] - r2, qs[1] - r2, qs[0] + r2, qs[1] + r2, fill=FG_YELLOW, outline=FG_WHITE, width=1.5)
-                cv.create_text(qs[0], qs[1] - r2 - 11, text="SUN (AM0)", fill=FG_YELLOW, font=("Consolas", 8, "bold"))
+                cv.create_oval(qs[0] - r2 * 1.45, qs[1] - r2 * 1.45, qs[0] + r2 * 1.45, qs[1] + r2 * 1.45, outline=p["fg_red"], width=1.5, dash=(3, 2))
+                cv.create_oval(qs[0] - r2, qs[1] - r2, qs[0] + r2, qs[1] + r2, fill=p["sun_fill"], outline=p["sun_outline"], width=1.5)
+                cv.create_text(qs[0], qs[1] - r2 - 11, text="SUN (AM0)", fill=p["fg_yellow"], font=("Consolas", 8, "bold"))
 
         t = TEXTS[self.lang]
-        cv.create_text(10, 12, text=f"YAW: {self.cam_yaw:5.1f}°  PITCH: {self.cam_pitch:4.1f}°  ZOOM: {self.cam_zoom:.1f}x", fill=FG_DIM, anchor="w", font=("Consolas", 8))
-        cv.create_text(10, h - 12, text=t["hud_hint"], fill=FG_DIM, anchor="w", font=("Segoe UI", 8))
-        cv.create_text(w - 10, 12, text="X:RED  Y:YEL  Z:WHT", fill=FG_WHITE, anchor="e", font=("Consolas", 8, "bold"))
+        axis_legend = "X:RED  Y:AMB  Z:BLK" if is_light else "X:RED  Y:YEL  Z:WHT"
+        cv.create_text(10, 12, text=f"YAW: {self.cam_yaw:5.1f}°  PITCH: {self.cam_pitch:4.1f}°  ZOOM: {self.cam_zoom:.1f}x", fill=p["fg_dim"], anchor="w", font=("Consolas", 8))
+        cv.create_text(10, h - 12, text=t["hud_hint"], fill=p["fg_dim"], anchor="w", font=("Segoe UI", 8))
+        cv.create_text(w - 10, 12, text=axis_legend, fill=p["fg_primary"], anchor="e", font=("Consolas", 8, "bold"))
 
     def _redraw_wiring(self):
         adapter = TkCanvasDrawAdapter(self.cv_wire)
-        draw_wiring_schematic(adapter, self.sensor_idx, self.lang, 482, 665)
+        draw_wiring_schematic(adapter, self.sensor_idx, self.lang, 482, 665, theme=self.theme)
 
     # -------------------------------------------------------------------------
     # USER INTERACTION CALLBACKS
@@ -4524,12 +4811,13 @@ class SunSensorSimulatorApp:
 
     def _refresh_adc_controls(self):
         t = TEXTS[self.lang]
+        p = self._p()
         is_dig = (self.sensor_idx in (2, 6))
         dig_txt = t["adc_digital_as7331"] if self.sensor_idx == 6 else t["adc_digital"]
         if is_dig:
             self.btn_adc_spi.pack_forget()
             self.btn_adc_i2c.pack_forget()
-            self.lbl_adc_digital.configure(text=dig_txt)
+            self.lbl_adc_digital.configure(text=dig_txt, bg=p["adc_dig_bg"], fg=p["adc_dig_fg"])
             if not self.lbl_adc_digital.winfo_ismapped():
                 self.lbl_adc_digital.pack(side=tk.LEFT, padx=2)
         else:
@@ -4539,18 +4827,18 @@ class SunSensorSimulatorApp:
             if not self.btn_adc_i2c.winfo_ismapped():
                 self.btn_adc_i2c.pack(side=tk.LEFT, padx=2)
             if self.adc_interface == "SPI":
-                self.btn_adc_spi.configure(fg=BG_BLACK, bg=FG_YELLOW)
-                self.btn_adc_i2c.configure(fg=FG_WHITE, bg=BG_CARD)
+                self._style_btn(self.btn_adc_spi, p["adc_spi_fg"], p["adc_spi_bg"], p["border_yellow"])
+                self._style_btn(self.btn_adc_i2c, p["fg_primary"], p["bg_card"], p["fg_cyan"])
             else:
-                self.btn_adc_spi.configure(fg=FG_WHITE, bg=BG_CARD)
-                self.btn_adc_i2c.configure(fg=BG_BLACK, bg="#66D9EF")
+                self._style_btn(self.btn_adc_spi, p["fg_primary"], p["bg_card"], p["border_yellow"])
+                self._style_btn(self.btn_adc_i2c, p["adc_i2c_fg"], p["adc_i2c_bg"], p["fg_cyan"])
 
         if self._sch_dlg is not None and self._sch_dlg.winfo_exists():
             self._sch_dlg.title(t["sch_win_title"])
             if is_dig:
                 self._sch_btn_spi.pack_forget()
                 self._sch_btn_i2c.pack_forget()
-                self._sch_lbl_dig.configure(text=dig_txt)
+                self._sch_lbl_dig.configure(text=dig_txt, bg=p["adc_dig_bg"], fg=p["adc_dig_fg"])
                 if not self._sch_lbl_dig.winfo_ismapped():
                     self._sch_lbl_dig.pack(side=tk.LEFT, padx=4)
             else:
@@ -4562,11 +4850,11 @@ class SunSensorSimulatorApp:
                 if not self._sch_btn_i2c.winfo_ismapped():
                     self._sch_btn_i2c.pack(side=tk.LEFT, padx=3)
                 if self.adc_interface == "SPI":
-                    self._sch_btn_spi.configure(fg=BG_BLACK, bg=FG_YELLOW)
-                    self._sch_btn_i2c.configure(fg=FG_WHITE, bg=BG_CARD)
+                    self._style_btn(self._sch_btn_spi, p["adc_spi_fg"], p["adc_spi_bg"], p["border_yellow"])
+                    self._style_btn(self._sch_btn_i2c, p["fg_primary"], p["bg_card"], p["fg_cyan"])
                 else:
-                    self._sch_btn_spi.configure(fg=FG_WHITE, bg=BG_CARD)
-                    self._sch_btn_i2c.configure(fg=BG_BLACK, bg="#66D9EF")
+                    self._style_btn(self._sch_btn_spi, p["fg_primary"], p["bg_card"], p["border_yellow"])
+                    self._style_btn(self._sch_btn_i2c, p["adc_i2c_fg"], p["adc_i2c_bg"], p["fg_cyan"])
 
     def _redraw_circuit_dialog(self):
         if self._sch_dlg is not None and self._sch_dlg.winfo_exists() and self._sch_canvas is not None:
@@ -4581,23 +4869,24 @@ class SunSensorSimulatorApp:
             self._redraw_circuit_dialog()
             return
         t = TEXTS[self.lang]
+        p = self._p()
         dlg = tk.Toplevel(self.root)
         dlg.title(t["sch_win_title"])
-        dlg.configure(bg=BG_BLACK)
+        dlg.configure(bg=p["bg_main"])
         dlg.geometry(f"1170x785+{WIN_X + 60}+{WIN_Y + 20}")
         self._sch_dlg = dlg
 
-        bar = tk.Frame(dlg, bg=BG_PANEL, highlightbackground=BORDER_YELLOW, highlightthickness=1)
+        bar = tk.Frame(dlg, bg=p["bg_panel"], highlightbackground=p["border_yellow"], highlightthickness=1)
         bar.pack(side=tk.TOP, fill=tk.X, padx=8, pady=(8, 4))
-        tk.Label(bar, text=t["adc_lbl"], bg=BG_PANEL, fg=FG_DIM, font=("Segoe UI", 9, "bold")).pack(side=tk.LEFT, padx=(8, 4))
-        self._sch_btn_spi = self._make_btn(bar, t["adc_spi"], lambda: self._set_adc_interface("SPI"), fg=BG_BLACK, bg=FG_YELLOW, border=FG_YELLOW)
-        self._sch_btn_i2c = self._make_btn(bar, t["adc_i2c"], lambda: self._set_adc_interface("I2C"), fg=FG_WHITE, bg=BG_CARD, border="#66D9EF")
-        self._sch_lbl_dig = tk.Label(bar, text=t["adc_digital_as7331"] if self.sensor_idx == 6 else t["adc_digital"], bg="#1E1800", fg=FG_YELLOW, font=("Consolas", 9, "bold"), padx=6, pady=3)
+        tk.Label(bar, text=t["adc_lbl"], bg=p["bg_panel"], fg=p["fg_dim"], font=("Segoe UI", 9, "bold")).pack(side=tk.LEFT, padx=(8, 4))
+        self._sch_btn_spi = self._make_btn(bar, t["adc_spi"], lambda: self._set_adc_interface("SPI"), fg=p["adc_spi_fg"], bg=p["adc_spi_bg"], border=p["border_yellow"])
+        self._sch_btn_i2c = self._make_btn(bar, t["adc_i2c"], lambda: self._set_adc_interface("I2C"), fg=p["fg_primary"], bg=p["bg_card"], border=p["fg_cyan"])
+        self._sch_lbl_dig = tk.Label(bar, text=t["adc_digital_as7331"] if self.sensor_idx == 6 else t["adc_digital"], bg=p["adc_dig_bg"], fg=p["adc_dig_fg"], font=("Consolas", 9, "bold"), padx=6, pady=3)
 
-        self._make_btn(bar, t["btn_close"], dlg.destroy, fg=FG_WHITE, bg=FG_RED_DARK, border=FG_RED).pack(side=tk.RIGHT, padx=6, pady=4)
-        self._make_btn(bar, t["btn_pdf"], self._on_export_pdf, fg=FG_YELLOW, bg="#261D00", border=FG_YELLOW).pack(side=tk.RIGHT, padx=4, pady=4)
+        self._make_btn(bar, t["btn_close"], dlg.destroy, fg=p["fg_red_close"], bg=p["bg_red_btn"], border=p["fg_red"]).pack(side=tk.RIGHT, padx=6, pady=4)
+        self._make_btn(bar, t["btn_pdf"], self._on_export_pdf, fg=p["fg_yellow"], bg=p["bg_accent"], border=p["border_yellow"]).pack(side=tk.RIGHT, padx=4, pady=4)
 
-        self._sch_canvas = tk.Canvas(dlg, width=1140, height=722, bg=BG_BLACK, highlightthickness=1, highlightbackground=BORDER_YELLOW)
+        self._sch_canvas = tk.Canvas(dlg, width=1140, height=722, bg=BG_BLACK, highlightthickness=1, highlightbackground=p["border_yellow"])
         self._sch_canvas.pack(fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))
         self._refresh_adc_controls()
         self._redraw_circuit_dialog()
@@ -4657,19 +4946,24 @@ class SunSensorSimulatorApp:
     def _copy_code(self):
         self.root.clipboard_clear()
         self.root.clipboard_append(CODE_LISTINGS[self.sensor_idx])
-        self.lbl_status.configure(text=TEXTS[self.lang]["copied_msg"], fg=FG_YELLOW)
+        self.lbl_status.configure(text=TEXTS[self.lang]["copied_msg"], fg=self._p()["fg_yellow"])
 
     def _on_toggle_lang(self):
         self.lang = "EN" if self.lang == "RU" else "RU"
         self._apply_language()
 
+    def _on_toggle_theme(self):
+        self.theme = "light" if self.theme == "dark" else "dark"
+        self._apply_theme()
+
     def _on_about(self):
         """Open the modal About dialog displaying author metadata, version, and copyable emails."""
         t = TEXTS[self.lang]
+        p = self._p()
         dlg = tk.Toplevel(self.root)
         dlg.title(t["about_title"])
         dlg.resizable(False, False)
-        dlg.configure(bg=BG_BLACK)
+        dlg.configure(bg=p["bg_main"])
         dlg.transient(self.root)
         dlg.grab_set()
 
@@ -4677,56 +4971,57 @@ class SunSensorSimulatorApp:
         dw, dh = 470, 290
         dlg.geometry(f"{dw}x{dh}+{WIN_X + 440}+{WIN_Y + 220}")
 
-        frame = tk.Frame(dlg, bg=BG_PANEL, highlightbackground=BORDER_YELLOW, highlightthickness=2)
+        frame = tk.Frame(dlg, bg=p["bg_panel"], highlightbackground=p["border_yellow"], highlightthickness=2)
         frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
 
-        tk.Label(frame, text=t["about_prog"], bg=BG_PANEL, fg=FG_YELLOW, font=("Segoe UI", 11, "bold")).pack(pady=(12, 6))
-        tk.Frame(frame, bg=FG_RED, height=2).pack(fill=tk.X, padx=16, pady=4)
+        tk.Label(frame, text=t["about_prog"], bg=p["bg_panel"], fg=p["fg_yellow"], font=("Segoe UI", 11, "bold")).pack(pady=(12, 6))
+        tk.Frame(frame, bg=p["fg_red"], height=2).pack(fill=tk.X, padx=16, pady=4)
 
-        info_f = tk.Frame(frame, bg=BG_PANEL)
+        info_f = tk.Frame(frame, bg=p["bg_panel"])
         info_f.pack(fill=tk.X, padx=20, pady=6)
 
         rows = [
-            (t["about_author_lbl"], APP_AUTHOR, FG_WHITE),
-            (t["about_email_lbl"], f"{APP_EMAIL_1}  |  {APP_EMAIL_2}", FG_YELLOW),
-            (t["about_ver_lbl"], APP_VERSION, FG_RED),
+            (t["about_author_lbl"], APP_AUTHOR, p["fg_primary"]),
+            (t["about_email_lbl"], f"{APP_EMAIL_1}  |  {APP_EMAIL_2}", p["fg_yellow"]),
+            (t["about_ver_lbl"], APP_VERSION, p["fg_red"]),
         ]
         for r_i, (k_txt, v_txt, v_col) in enumerate(rows):
-            tk.Label(info_f, text=k_txt, bg=BG_PANEL, fg=FG_DIM, font=("Segoe UI", 9, "bold")).grid(row=r_i, column=0, sticky="w", pady=3)
-            tk.Label(info_f, text=v_txt, bg=BG_PANEL, fg=v_col, font=("Consolas", 9, "bold")).grid(row=r_i, column=1, sticky="w", padx=10, pady=3)
+            tk.Label(info_f, text=k_txt, bg=p["bg_panel"], fg=p["fg_dim"], font=("Segoe UI", 9, "bold")).grid(row=r_i, column=0, sticky="w", pady=3)
+            tk.Label(info_f, text=v_txt, bg=p["bg_panel"], fg=v_col, font=("Consolas", 9, "bold")).grid(row=r_i, column=1, sticky="w", padx=10, pady=3)
 
         # Use an integer font size (9) required by Tcl/Tk in Python 3.13+
-        tk.Label(frame, text=t["about_desc"], bg=BG_PANEL, fg=FG_WHITE, font=("Segoe UI", 9), justify=tk.CENTER).pack(pady=(6, 10))
+        tk.Label(frame, text=t["about_desc"], bg=p["bg_panel"], fg=p["fg_primary"], font=("Segoe UI", 9), justify=tk.CENTER).pack(pady=(6, 10))
 
-        btns = tk.Frame(frame, bg=BG_PANEL)
+        btns = tk.Frame(frame, bg=p["bg_panel"])
         btns.pack(pady=(2, 10))
 
         def copy_mail():
             self.root.clipboard_clear()
             self.root.clipboard_append(f"{APP_EMAIL_1}, {APP_EMAIL_2}")
 
-        self._make_btn(btns, t["btn_copy_mail"], copy_mail, fg=FG_YELLOW, border=FG_YELLOW).pack(side=tk.LEFT, padx=6)
-        self._make_btn(btns, t["btn_close"], dlg.destroy, fg=FG_WHITE, bg=FG_RED_DARK, border=FG_RED).pack(side=tk.LEFT, padx=6)
+        self._make_btn(btns, t["btn_copy_mail"], copy_mail, fg=p["fg_yellow"], border=p["border_yellow"]).pack(side=tk.LEFT, padx=6)
+        self._make_btn(btns, t["btn_close"], dlg.destroy, fg=p["fg_red_close"], bg=p["bg_red_btn"], border=p["fg_red"]).pack(side=tk.LEFT, padx=6)
 
     def _on_open_specs(self):
         """Open the modal Technical Specifications table dialog (active sensor + all-7 comparison)."""
         t = TEXTS[self.lang]
+        p = self._p()
         row_keys, all_specs = get_sensor_tech_specs(self.lang)
         active_spec = all_specs[self.sensor_idx]
 
         dlg = tk.Toplevel(self.root)
         dlg.title(t["specs_win_title"])
-        dlg.configure(bg=BG_BLACK)
+        dlg.configure(bg=p["bg_main"])
         dlg.geometry(f"1180x680+{WIN_X + 90}+{WIN_Y + 55}")
         dlg.transient(self.root)
 
-        hdr = tk.Frame(dlg, bg=BG_PANEL, highlightbackground=BORDER_YELLOW, highlightthickness=1)
+        hdr = tk.Frame(dlg, bg=p["bg_panel"], highlightbackground=p["border_yellow"], highlightthickness=1)
         hdr.pack(side=tk.TOP, fill=tk.X, padx=8, pady=(8, 4))
-        tk.Label(hdr, text=t["specs_win_title"], bg=BG_PANEL, fg=FG_YELLOW, font=("Segoe UI", 10, "bold")).pack(
+        tk.Label(hdr, text=t["specs_win_title"], bg=p["bg_panel"], fg=p["fg_yellow"], font=("Segoe UI", 10, "bold")).pack(
             side=tk.LEFT, padx=10, pady=6
         )
 
-        body = tk.Frame(dlg, bg=BG_BLACK, highlightbackground=BORDER_YELLOW, highlightthickness=1)
+        body = tk.Frame(dlg, bg=p["bg_main"], highlightbackground=p["border_yellow"], highlightthickness=1)
         body.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))
 
         mode = {"value": "active"}
@@ -4735,10 +5030,10 @@ class SunSensorSimulatorApp:
             for child in body.winfo_children():
                 child.destroy()
 
-            canvas = tk.Canvas(body, bg="#050505", highlightthickness=0)
+            canvas = tk.Canvas(body, bg=p["tbl_bg"], highlightthickness=0)
             vbar = tk.Scrollbar(body, orient=tk.VERTICAL, command=canvas.yview)
             hbar = tk.Scrollbar(body, orient=tk.HORIZONTAL, command=canvas.xview)
-            inner = tk.Frame(canvas, bg="#050505")
+            inner = tk.Frame(canvas, bg=p["tbl_bg"])
             inner.bind("<Configure>", lambda _e: canvas.configure(scrollregion=canvas.bbox("all")))
             canvas.create_window((0, 0), window=inner, anchor="nw")
             canvas.configure(yscrollcommand=vbar.set, xscrollcommand=hbar.set)
@@ -4748,31 +5043,31 @@ class SunSensorSimulatorApp:
             canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
             if mode["value"] == "active":
-                btn_act.configure(bg=FG_YELLOW, fg=BG_BLACK)
-                btn_all.configure(bg=BG_CARD, fg=FG_WHITE)
-                top_lbl = tk.Frame(inner, bg="#050505")
+                btn_act.configure(bg=p["adc_spi_bg"], fg=p["adc_spi_fg"])
+                btn_all.configure(bg=p["bg_card"], fg=p["fg_primary"])
+                top_lbl = tk.Frame(inner, bg=p["tbl_bg"])
                 top_lbl.grid(row=0, column=0, columnspan=2, sticky="ew", padx=8, pady=(8, 6))
-                tk.Label(top_lbl, text=active_spec["full_name"], bg="#050505", fg=FG_WHITE, font=("Segoe UI", 10, "bold")).pack(side=tk.LEFT)
-                tk.Label(top_lbl, text=active_spec["model_code"], bg="#050505", fg=FG_YELLOW, font=("Consolas", 9, "bold")).pack(side=tk.RIGHT)
+                tk.Label(top_lbl, text=active_spec["full_name"], bg=p["tbl_bg"], fg=p["fg_primary"], font=("Segoe UI", 10, "bold")).pack(side=tk.LEFT)
+                tk.Label(top_lbl, text=active_spec["model_code"], bg=p["tbl_bg"], fg=p["fg_yellow"], font=("Consolas", 9, "bold")).pack(side=tk.RIGHT)
 
-                tk.Label(inner, text=t["specs_col_param"], bg="#141414", fg=FG_YELLOW, font=("Segoe UI", 9, "bold"), anchor="w", padx=10, pady=6, width=32, relief=tk.SOLID, bd=1).grid(row=1, column=0, sticky="nsew")
-                tk.Label(inner, text=t["specs_col_value"], bg="#141414", fg=FG_YELLOW, font=("Segoe UI", 9, "bold"), anchor="w", padx=10, pady=6, width=92, relief=tk.SOLID, bd=1).grid(row=1, column=1, sticky="nsew")
+                tk.Label(inner, text=t["specs_col_param"], bg=p["tbl_hdr"], fg=p["fg_yellow"], font=("Segoe UI", 9, "bold"), anchor="w", padx=10, pady=6, width=32, relief=tk.SOLID, bd=1).grid(row=1, column=0, sticky="nsew")
+                tk.Label(inner, text=t["specs_col_value"], bg=p["tbl_hdr"], fg=p["fg_yellow"], font=("Segoe UI", 9, "bold"), anchor="w", padx=10, pady=6, width=92, relief=tk.SOLID, bd=1).grid(row=1, column=1, sticky="nsew")
 
                 for r_i, (rk_id, rk_lbl) in enumerate(row_keys):
-                    bg_r = "#090909" if r_i % 2 == 0 else "#101010"
-                    tk.Label(inner, text=rk_lbl, bg=bg_r, fg=FG_DIM, font=("Segoe UI", 9, "bold"), anchor="nw", justify=tk.LEFT, padx=10, pady=6, wraplength=240, relief=tk.SOLID, bd=1).grid(row=r_i + 2, column=0, sticky="nsew")
-                    tk.Label(inner, text=active_spec["values"][rk_id], bg=bg_r, fg=FG_WHITE, font=("Consolas", 9), anchor="nw", justify=tk.LEFT, padx=10, pady=6, wraplength=760, relief=tk.SOLID, bd=1).grid(row=r_i + 2, column=1, sticky="nsew")
+                    bg_r = p["tbl_row0"] if r_i % 2 == 0 else p["tbl_row1"]
+                    tk.Label(inner, text=rk_lbl, bg=bg_r, fg=p["fg_dim"], font=("Segoe UI", 9, "bold"), anchor="nw", justify=tk.LEFT, padx=10, pady=6, wraplength=240, relief=tk.SOLID, bd=1).grid(row=r_i + 2, column=0, sticky="nsew")
+                    tk.Label(inner, text=active_spec["values"][rk_id], bg=bg_r, fg=p["fg_primary"], font=("Consolas", 9), anchor="nw", justify=tk.LEFT, padx=10, pady=6, wraplength=760, relief=tk.SOLID, bd=1).grid(row=r_i + 2, column=1, sticky="nsew")
             else:
-                btn_act.configure(bg=BG_CARD, fg=FG_WHITE)
-                btn_all.configure(bg=FG_YELLOW, fg=BG_BLACK)
-                tk.Label(inner, text=t["specs_col_param"], bg="#141414", fg=FG_YELLOW, font=("Segoe UI", 8, "bold"), anchor="w", padx=6, pady=6, width=22, relief=tk.SOLID, bd=1).grid(row=0, column=0, sticky="nsew")
+                btn_act.configure(bg=p["bg_card"], fg=p["fg_primary"])
+                btn_all.configure(bg=p["adc_spi_bg"], fg=p["adc_spi_fg"])
+                tk.Label(inner, text=t["specs_col_param"], bg=p["tbl_hdr"], fg=p["fg_yellow"], font=("Segoe UI", 8, "bold"), anchor="w", padx=6, pady=6, width=22, relief=tk.SOLID, bd=1).grid(row=0, column=0, sticky="nsew")
                 for c_i, sp in enumerate(all_specs):
                     is_cur = (sp["idx"] == self.sensor_idx)
                     tk.Label(
                         inner,
                         text=f"{sp['short_name']}\n{sp['model_code']}",
-                        bg="#261C00" if is_cur else "#141414",
-                        fg=FG_YELLOW if is_cur else FG_WHITE,
+                        bg=p["tbl_cur_hdr"] if is_cur else p["tbl_hdr"],
+                        fg=p["fg_yellow"] if is_cur else p["fg_primary"],
                         font=("Segoe UI", 8, "bold"),
                         anchor="nw",
                         justify=tk.LEFT,
@@ -4784,16 +5079,16 @@ class SunSensorSimulatorApp:
                     ).grid(row=0, column=c_i + 1, sticky="nsew")
 
                 for r_i, (rk_id, rk_lbl) in enumerate(row_keys):
-                    bg_r = "#090909" if r_i % 2 == 0 else "#101010"
-                    tk.Label(inner, text=rk_lbl, bg="#111111", fg=FG_YELLOW, font=("Segoe UI", 8, "bold"), anchor="nw", justify=tk.LEFT, padx=6, pady=5, wraplength=155, relief=tk.SOLID, bd=1).grid(row=r_i + 1, column=0, sticky="nsew")
+                    bg_r = p["tbl_row0"] if r_i % 2 == 0 else p["tbl_row1"]
+                    tk.Label(inner, text=rk_lbl, bg=p["tbl_key_bg"], fg=p["fg_yellow"], font=("Segoe UI", 8, "bold"), anchor="nw", justify=tk.LEFT, padx=6, pady=5, wraplength=155, relief=tk.SOLID, bd=1).grid(row=r_i + 1, column=0, sticky="nsew")
                     for c_i, sp in enumerate(all_specs):
                         is_cur = (sp["idx"] == self.sensor_idx)
-                        cell_bg = ("#171200" if r_i % 2 == 0 else "#1D1700") if is_cur else bg_r
+                        cell_bg = (p["tbl_cur_row0"] if r_i % 2 == 0 else p["tbl_cur_row1"]) if is_cur else bg_r
                         tk.Label(
                             inner,
                             text=sp["values"][rk_id],
                             bg=cell_bg,
-                            fg=FG_WHITE if is_cur else "#E5E5E5",
+                            fg=p["fg_primary"] if is_cur else p["tbl_cell_fg"],
                             font=("Consolas", 8),
                             anchor="nw",
                             justify=tk.LEFT,
@@ -4808,11 +5103,11 @@ class SunSensorSimulatorApp:
             mode["value"] = new_mode
             render_table()
 
-        self._make_btn(hdr, t["btn_close"], dlg.destroy, fg=FG_WHITE, bg=FG_RED_DARK, border=FG_RED).pack(side=tk.RIGHT, padx=(4, 8), pady=4)
-        self._make_btn(hdr, t["btn_pdf"], self._on_export_pdf, fg=FG_YELLOW, bg="#261D00", border=FG_YELLOW).pack(side=tk.RIGHT, padx=4, pady=4)
-        btn_all = self._make_btn(hdr, t["specs_tab_all"], lambda: set_mode("all"), fg=FG_WHITE, bg=BG_CARD, border=FG_YELLOW)
+        self._make_btn(hdr, t["btn_close"], dlg.destroy, fg=p["fg_red_close"], bg=p["bg_red_btn"], border=p["fg_red"]).pack(side=tk.RIGHT, padx=(4, 8), pady=4)
+        self._make_btn(hdr, t["btn_pdf"], self._on_export_pdf, fg=p["fg_yellow"], bg=p["bg_accent"], border=p["border_yellow"]).pack(side=tk.RIGHT, padx=4, pady=4)
+        btn_all = self._make_btn(hdr, t["specs_tab_all"], lambda: set_mode("all"), fg=p["fg_primary"], bg=p["bg_card"], border=p["border_yellow"])
         btn_all.pack(side=tk.RIGHT, padx=3, pady=4)
-        btn_act = self._make_btn(hdr, t["specs_tab_active"], lambda: set_mode("active"), fg=BG_BLACK, bg=FG_YELLOW, border=FG_YELLOW)
+        btn_act = self._make_btn(hdr, t["specs_tab_active"], lambda: set_mode("active"), fg=p["adc_spi_fg"], bg=p["adc_spi_bg"], border=p["border_yellow"])
         btn_act.pack(side=tk.RIGHT, padx=3, pady=4)
 
         render_table()
@@ -4840,7 +5135,7 @@ class SunSensorSimulatorApp:
                 self.lang,
                 self.adc_interface,
             )
-            self.lbl_status.configure(text=f"PDF: {out_path}", fg=FG_YELLOW)
+            self.lbl_status.configure(text=f"PDF: {out_path}", fg=self._p()["fg_yellow"])
             messagebox.showinfo(t["pdf_title"], t["pdf_ok"] + out_path, parent=self.root)
         except Exception as exc:
             messagebox.showerror(t["pdf_title"], t["pdf_err"] + str(exc), parent=self.root)
