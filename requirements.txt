@@ -2,11 +2,15 @@
 # VRXFILE Sun Sensor Simulator — Python Dependencies (requirements.txt)
 # ==============================================================================
 # Runtime: Python 3.12+ (tested on Python 3.12 / 3.13, Windows & Linux)
-# Supports: 7 spacecraft sun sensor architectures (4x OPR2101 4-Slit & Centroid,
+# Supports: 9 spacecraft sun sensor architectures (4x OPR2101 4-Slit & Centroid,
 #           4x VEML4031 Pyramid, Hamamatsu S5980, FD-19KK, TCD1254GFG N-Slit CCD,
-#           4x AS7331-AQF Anti-Albedo UV Pyramid), Dark/Light UI Theme Switcher,
-#           E3 Circuit Schematic Generator, Technical Specifications Table, and
-#           Pure-Black Vector PDF Export.
+#           4x AS7331-AQF Anti-Albedo UV Pyramid, 4x Vishay VEMD5510FX01 4-Slit V(λ),
+#           1x onsemi NOIP1SN2000A-QTI PYTHON 2000 Digital 2D CMOS 5x5),
+#           6 UI Themes (Dark, Light, GTA Miami, Fallout Pip-Boy, Metro 2033,
+#           Umbrella Corporation), 11 UI Languages (RU, EN, DE, FR, IT, ES, HE, PL,
+#           ZH, AR, FA), E3 Circuit Schematic Generator (SPI ADS124S08 / I2C 2x ADS122C04
+#           / LVDS 720Mbps + 3-Rail Sequenced LCL), Technical Specifications Table
+#           (All-9 Comparator), and Themed Vector PDF Export.
 #
 # All libraries used by VRXFILE-SunSensor-Sim.py are part of the Python
 # standard library (zero external PyPI packages or native .dll dependencies):
@@ -17,8 +21,8 @@
 #   - zlib               : FlateDecode stream compression for embedded PDF export
 #   - struct             : Big-endian binary parsing of TrueType (.ttf) tables
 #   - datetime           : Report timestamps and default PDF filename generation
-#   - tkinter            : Core desktop GUI (Dark/Light themes), 3D/E3 Canvas, Modals
-#   - tkinter.ttk        : Dynamic themed Combobox (clam) and Notebook tab widget
+#   - tkinter            : Core desktop GUI (6 UI themes), 3D/E3 Canvas, Modals
+#   - tkinter.ttk        : Dynamic themed Comboboxes (clam) and Notebook tab widget
 #   - tkinter.filedialog : Native OS Save-As dialog for PDF report export
 #   - tkinter.messagebox : Native OS status and error notification dialogs
 #
