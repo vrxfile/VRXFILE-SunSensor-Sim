@@ -53,6 +53,15 @@ On Debian/Ubuntu Linux, ensure Tk is installed:
 sudo apt-get install python3-tk
 ```
 
+## User & Engineering Manual
+
+Comprehensive documentation covering all 9 sensor models, 3D viewport controls, orbital telemetry, E3 schematic generator, wiring harnesses, ANSI C algorithms, technical specifications table, themed PDF export, 6 UI themes, 11 languages (including RTL), and engineering workflows is located in `manuals/` in English and Russian:
+
+- **English (Markdown):** [`manuals/USER_MANUAL_EN.md`](./manuals/USER_MANUAL_EN.md)
+- **English (PDF, A4 print-ready with vector diagrams):** [`manuals/USER_MANUAL_EN.pdf`](./manuals/USER_MANUAL_EN.pdf)
+- **Russian (Markdown):** [`manuals/USER_MANUAL_RU.md`](./manuals/USER_MANUAL_RU.md)
+- **Russian (PDF, A4 print-ready with vector diagrams):** [`manuals/USER_MANUAL_RU.pdf`](./manuals/USER_MANUAL_RU.pdf)
+
 ## Author & Credits
 
 - **Author:** Rostislav Varzar (`vrxfile@mail.ru`, `vrxfile1987@gmail.com`)
